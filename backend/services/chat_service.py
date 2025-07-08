@@ -103,7 +103,7 @@ Remember: You're here to help people learn about Ethan's impressive background a
 
             return ChatResponse(
                 message=ai_message,
-                timestamp=datetime.now()
+                timestamp=datetime.now().isoformat()  # Convert to string
             )
 
         except openai.RateLimitError as e:

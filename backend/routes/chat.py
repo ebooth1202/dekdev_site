@@ -68,17 +68,10 @@ async def chat_with_ai(chat_request: ChatRequest, request: Request):
 
     except Exception as e:
         logger.error(f"Error in chat endpoint: {e}")
-
-        # Return user-friendly error message
-        error_response = ChatError(
-            error=str(e),
-            error_code="CHAT_ERROR",
-            timestamp=datetime.now()
-        )
-
+        # Return simple JSON-serializable error response
         raise HTTPException(
             status_code=500,
-            detail=error_response.dict()
+            detail="Sorry, I encountered an unexpected error. Please try again."
         )
 
 

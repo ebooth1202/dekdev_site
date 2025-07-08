@@ -42,10 +42,11 @@ class ChatRequest(BaseModel):
 
 class ChatResponse(BaseModel):
     message: str
-    timestamp: datetime
+    timestamp: str  # Change from datetime to str
     conversation_id: Optional[str] = None
 
 class ChatError(BaseModel):
-    error: str
-    error_code: str
-    timestamp: datetime
+    success: bool = False
+    message: str
+    error_code: Optional[str] = None
+    timestamp: str
