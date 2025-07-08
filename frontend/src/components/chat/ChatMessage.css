@@ -47,6 +47,16 @@
   color: white;
 }
 
+/* Make bot message text darker and more readable */
+.chat-message.bot .message-bubble {
+  color: #1f2937;
+}
+
+.chat-message.bot .message-bubble p {
+  color: #1f2937 !important;
+  font-weight: 500;
+}
+
 .message-bubble p {
   margin: 0;
   line-height: 1.5;
