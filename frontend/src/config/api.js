@@ -1,6 +1,5 @@
-
-// API configuration for different environments
-const API_BASE_URL = process.env.REACT_APP_API_URL || '';
+// API configuration - use relative URLs since frontend and backend are on same domain
+const API_BASE_URL = '';  // Empty string means same domain
 
 export const API_ENDPOINTS = {
   contact: `${API_BASE_URL}/api/contact`,

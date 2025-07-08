@@ -6,6 +6,7 @@ from fastapi.responses import FileResponse
 from pathlib import Path
 from routes.contact import router as contact_router
 from routes.chat import router as chat_router
+from routes.analytics import router as analytics_router
 import logging
 import uvicorn
 import os
@@ -23,7 +24,7 @@ app = FastAPI(
 # CORS middleware configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Simplified since everything is on same domain
+    allow_origins=["*"],  # Allow all origins since everything is on same domain
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["*"],
@@ -32,23 +33,48 @@ app.add_middleware(
 # Include API routers
 app.include_router(contact_router, prefix="/api", tags=["contact"])
 app.include_router(chat_router, prefix="/api", tags=["chat"])
+app.include_router(analytics_router, prefix="/api", tags=["analytics"])
 
 # Serve React static files (in production)
 if os.path.exists("build"):
+    # Serve static assets
     app.mount("/static", StaticFiles(directory="build/static"), name="static")
 
 
+    # Serve individual files from public folder
+    @app.get("/logo.png")
+    async def serve_logo():
+        return FileResponse("build/logo.png")
+
+
+    @app.get("/professional-photo.jpg")
+    async def serve_photo():
+        return FileResponse("build/professional-photo.jpg")
+
+
+    @app.get("/favicon.ico")
+    async def serve_favicon():
+        return FileResponse("build/favicon.ico")
+
+
+    @app.get("/manifest.json")
+    async def serve_manifest():
+        return FileResponse("build/manifest.json")
+
+
+    # Serve React app for root and all non-API routes
     @app.get("/")
     async def serve_react_app():
         return FileResponse("build/index.html")
 
 
-    # Catch all routes and serve React app (for client-side routing)
+    # Catch all other routes and serve React app (for client-side routing)
     @app.get("/{path:path}")
     async def serve_react_app_routes(path: str):
         # Don't interfere with API routes
         if path.startswith("api/"):
             return JSONResponse({"detail": "Not found"}, status_code=404)
+        # Return React app for all other routes
         return FileResponse("build/index.html")
 else:
     @app.get("/")
