@@ -24,7 +24,12 @@ app = FastAPI(
 # CORS middleware configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allow all origins since everything is on same domain
+    allow_origins=[
+        "*",  # Or be more specific:
+        "https://dekdevs.com",
+        "https://www.dekdevs.com",
+        "http://localhost:3000"
+    ],
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["*"],
