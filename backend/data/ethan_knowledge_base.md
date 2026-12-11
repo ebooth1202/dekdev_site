@@ -106,7 +106,10 @@ Since September 2025, Ethan has worked as a **Senior AI Designer at a national t
 - AI solution design, AI tools and assistants, prompt design, and building with Claude
 - Process and workflow improvement, automation, and systems implementation (TMS, CRM, JIRA/Confluence)
 - Project management and Agile/Scrum
-- Technical: Python, JavaScript, React, HTML/CSS, SQL fundamentals
+- Technical: Python, JavaScript, React, FastAPI, REST APIs, HTML/CSS, SQL, plus enterprise work with COBOL, Java, Struts and IBM ACE
+- Application modernization: bringing older systems (including mainframe COBOL and Java) forward
+- Delivery tooling: Azure DevOps, wikis and documentation, Jira and Confluence
+- Industries worked in: healthcare, banking, insurance, logistics and transportation, operations, and others
 - Training and teaching, and explaining technical ideas to non-technical people
 - Leadership in high-pressure, time-critical environments
 

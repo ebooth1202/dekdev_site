@@ -17,7 +17,7 @@ const FOCUS_AREAS = [
     icon: 'truck',
     title: 'Operations & Logistics',
     points: [
-      'Operations director, 2022–2025',
+      'Operations director for a logistics company',
       'Grew gross income more than 500%',
       'Process design & systems implementation'
     ]

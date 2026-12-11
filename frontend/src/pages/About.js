@@ -1,9 +1,7 @@
 // src/pages/About.js
 import React from 'react';
 import PersonalInfo from '../components/about/PersonalInfo';
-import WorkHistory from '../components/about/WorkHistory';
 import Skills from '../components/about/Skills';
-import Certifications from '../components/about/Certifications';
 import Icon from '../components/common/Icon';
 import './About.css';
 
@@ -35,9 +33,7 @@ const About = () => {
           </div>
         </aside>
 
-        <WorkHistory />
         <Skills />
-        <Certifications />
       </div>
     </div>
   );
