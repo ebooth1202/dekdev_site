@@ -106,3 +106,16 @@ The AI provider settings are changing with the chatbot update; check `backend/co
 - `backend/services/traffic_report.py` sends the end-of-day email to `EMAIL_TO` at `TRAFFIC_REPORT_TIME`, at most once a day.
 - To stop counting your own browser, open the site once with `?notrack` (and `?track` to undo). Do this on www and on the Workflow Snapshot separately.
 - The dashboard and reports live in the ods folder (`tracking/web-traffic/`, skill `ods-traffic`).
+
+## Client reviews (hidden until switched on)
+
+The Services page has a Reviews section (`src/components/common/ReviewsSection.js`, between "Packages and pricing" and the closing call to action). It renders **nothing** until both of these are true in `frontend/src/config/reviews.js`:
+
+1. `REVIEWS_ENABLED = true`, and
+2. `REVIEWS` holds at least one entry with `approved: true`.
+
+The file's header comment documents the entry format and credit styles (`name`, `first-business`, `anonymous`). Only add a review after the client ticked "OK to publish" on the feedback form and OK'd the exact wording. To hide everything again, set `REVIEWS_ENABLED = false`. When the first review goes live, add a short note to `backend/data/ethan_knowledge_base.md` so the chat assistant knows the section exists.
+
+Preview while developing: `npm start`, then open `/services?reviews-preview`. That shows the section with sample reviews (`src/config/reviews.sample.js`) even while it is switched off. It works only in development; production builds don't include the samples.
+
+The outreach process, email templates and the `ods-reviews` skill live in the ODS business folder (`ods/reviews/`).

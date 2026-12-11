@@ -2,6 +2,7 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Icon from '../components/common/Icon';
+import ReviewsSection from '../components/common/ReviewsSection';
 import { SERVICES, SITE } from '../config/site';
 import './Services.css';
 
@@ -243,6 +244,9 @@ const Services = () => {
           </div>
         </div>
       </section>
+
+      {/* Client reviews: renders nothing until switched on in src/config/reviews.js */}
+      <ReviewsSection className="section-alt" />
 
       <section className="section" data-track-section="Closing call to action">
         <div className="container">

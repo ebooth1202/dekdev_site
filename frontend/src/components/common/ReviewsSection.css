@@ -1,0 +1,133 @@
+/* Client reviews (hidden until switched on; see src/config/reviews.js). Theme variables only,
+   so light and dark both work. */
+
+.reviews {
+  scroll-margin-top: var(--header-height);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+}
+
+/* One or two reviews: keep the cards a readable width and centered. */
+.reviews-grid.count-1 {
+  grid-template-columns: minmax(0, 640px);
+  justify-content: center;
+}
+
+.reviews-grid.count-2 {
+  grid-template-columns: repeat(2, minmax(0, 480px));
+  justify-content: center;
+}
+
+.review-card {
+  display: flex;
+  padding: 32px 28px 28px;
+}
+
+.review-card figure {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+}
+
+.review-mark {
+  width: 32px;
+  height: 24px;
+  margin-bottom: 16px;
+  fill: var(--accent);
+  opacity: 0.85;
+}
+
+.review-stars {
+  display: flex;
+  gap: 2px;
+  margin: 0 0 12px;
+}
+
+.review-stars svg {
+  fill: var(--border-strong);
+}
+
+.review-stars svg.on {
+  fill: #f5a524;
+}
+
+.review-card blockquote {
+  flex: 1;
+  margin: 0 0 24px;
+}
+
+.review-card blockquote p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.review-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.review-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  color: var(--accent-soft-text);
+  background-color: var(--accent-soft);
+}
+
+.review-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.review-who strong {
+  color: var(--heading);
+}
+
+.review-who span {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.review-service {
+  align-self: flex-start;
+  margin-top: 16px;
+}
+
+@media (max-width: 960px) {
+  .reviews-grid,
+  .reviews-grid.count-2 {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .review-card {
+    padding: 24px 20px 22px;
+  }
+
+  .review-card blockquote p {
+    font-size: 1rem;
+  }
+}
