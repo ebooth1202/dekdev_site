@@ -1,44 +1,24 @@
 // src/components/about/TimelineItem.js
 import React, { useState } from 'react';
+import Icon from '../common/Icon';
 import './TimelineItem.css';
+
+const TYPE_ICONS = {
+  ai: 'sparkle',
+  operations: 'truck',
+  healthcare: 'heart'
+};
 
 const TimelineItem = ({ job, isLast }) => {
   const [isExpanded, setIsExpanded] = useState(false);
-
-  const getTypeIcon = (type) => {
-    switch (type) {
-      case 'tech':
-        return '💻';
-      case 'management':
-        return '📋';
-      case 'healthcare':
-        return '🏥';
-      default:
-        return '🔗';
-    }
-  };
-
-  const getTypeColor = (type) => {
-    switch (type) {
-      case 'tech':
-        return '#3b82f6';
-      case 'management':
-        return '#10b981';
-      case 'healthcare':
-        return '#ef4444';
-      default:
-        return '#6b7280';
-    }
-  };
+  const hasAchievements = job.achievements && job.achievements.length > 0;
+  const detailsId = `job-details-${job.id}`;
 
   return (
-    <div className="timeline-item">
-      <div className="timeline-marker">
-        <div
-          className="timeline-icon"
-          style={{ backgroundColor: getTypeColor(job.type) }}
-        >
-          {getTypeIcon(job.type)}
+    <li className="timeline-item">
+      <div className="timeline-marker" aria-hidden="true">
+        <div className={`timeline-icon timeline-icon--${job.type}`}>
+          <Icon name={TYPE_ICONS[job.type] || 'badge'} size={20} />
         </div>
         {!isLast && <div className="timeline-line"></div>}
       </div>
@@ -53,25 +33,31 @@ const TimelineItem = ({ job, isLast }) => {
 
         <p className="job-description">{job.description}</p>
 
-        <button
-          className="toggle-details"
-          onClick={() => setIsExpanded(!isExpanded)}
-        >
-          {isExpanded ? 'Hide Details' : 'Show Achievements'}
-        </button>
+        {hasAchievements && (
+          <>
+            <button
+              type="button"
+              className="toggle-details"
+              onClick={() => setIsExpanded(!isExpanded)}
+              aria-expanded={isExpanded}
+              aria-controls={detailsId}
+            >
+              {isExpanded ? 'Hide details' : 'Show achievements'}
+            </button>
 
-        {isExpanded && (
-          <div className="job-achievements">
-            <h4>Key Achievements:</h4>
-            <ul>
-              {job.achievements.map((achievement, index) => (
-                <li key={index}>{achievement}</li>
-              ))}
-            </ul>
-          </div>
+            {isExpanded && (
+              <div className="job-achievements" id={detailsId}>
+                <ul>
+                  {job.achievements.map((achievement) => (
+                    <li key={achievement}>{achievement}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </>
         )}
       </div>
-    </div>
+    </li>
   );
 };
 

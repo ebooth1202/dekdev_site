@@ -1,60 +1,80 @@
 // src/components/about/PersonalInfo.js
 import React from 'react';
+import Icon from '../common/Icon';
 import './PersonalInfo.css';
+
+const FOCUS_AREAS = [
+  {
+    icon: 'sparkle',
+    title: 'AI & Technology',
+    points: [
+      'Sr. AI Designer at Centric Consulting',
+      'Claude Certified Developer – Professional',
+      'Hands-on builder: Python, React & FastAPI'
+    ]
+  },
+  {
+    icon: 'truck',
+    title: 'Operations & Logistics',
+    points: [
+      'Operations director, 2022–2025',
+      'Grew gross income more than 500%',
+      'Process design & systems implementation'
+    ]
+  },
+  {
+    icon: 'heart',
+    title: 'Healthcare',
+    points: [
+      'Paramedic, flight medic & RN',
+      'ICU & emergency departments',
+      'Hospital patient logistics'
+    ]
+  }
+];
 
 const PersonalInfo = () => {
   return (
-    <section className="personal-info">
+    <section className="personal-info" aria-labelledby="my-story-heading">
       <div className="personal-content">
         <div className="personal-text">
-          <h2>My Story</h2>
+          <h2 id="my-story-heading">My Story</h2>
           <p>
-            I'm Ethan, a unique professional who bridges the worlds of healthcare, transportation & logistics, and technology.
-            My journey began as a Paramedic and afterwards became a Registered Nurse, then eventually leading a startup trucking
-            company into a large, successful, multi-faceted logistics and transportation business.
+            I'm Ethan Booth, founder of On Dek Solutions. By day I'm a Senior AI Designer at Centric
+            Consulting, designing AI solutions for larger organizations. On Dek Solutions is my
+            independent practice, built for the individuals and small businesses that enterprise
+            consulting usually doesn't reach.
           </p>
           <p>
-            With each twist and turn, the one constant that never wavers is the dire need for meaningful communication. I have
-            been blessed, fortunate, and grateful for the vast exposure to so many individuals, companies, teams, vendors and
-            more that has molded my capacity to communicate across the spectrum of customers and teammates alike!
+            My path here wasn't typical: paramedic, flight medic, ICU and ER nurse, then operations
+            director for a logistics company that grew more than 500%. Every one of those roles came
+            down to the same thing — clear communication and dependable systems under pressure.
           </p>
           <p>
-            Today, I specialize in full-stack development with an emphasis in Python and React, while working within hospital
-            patient logistics. My current focus and passion is within AI but more specifically Agentic systems, building
-            programs to seamlessly integrate AI into existing workflows. My greatest desire is to increase AI literacy and
-            help others leverage AI to increase and enhance their own efficiency!
+            That's how I approach AI: start with the real work, choose the simplest tool that fits,
+            and make sure the people using it understand it. I'm a Claude Certified Developer –
+            Professional, and my goal is to raise AI literacy and make the benefits of AI available
+            to the small business owner, not just the enterprise.
           </p>
         </div>
 
-        <div className="personal-stats">
-          <div className="stat-card">
-            <h3>Transportation & Logistics</h3>
-            <div className="stat-details">
-              <p><strong>2+ Years</strong> in Business Development</p>
-              <p><strong>Systems</strong> Analyst & Design</p>
-              <p><strong>Agile Leadership</strong> as Scrum Master</p>
-            </div>
-          </div>
-
-          <div className="stat-card">
-            <h3>Technology Journey</h3>
-            <div className="stat-details">
-              <p><strong>3+ Years</strong> in Software Development</p>
-              <p><strong>Full-Stack</strong> Python & React</p>
-              <p><strong>Agile Leadership</strong> as Scrum Master</p>
-            </div>
-          </div>
-
-          <div className="stat-card">
-            <h3>Healthcare Experience</h3>
-            <div className="stat-details">
-              <p><strong>10+ Years</strong> as a Medic + RN</p>
-              <p><strong>Life Flight</strong> Helicopter</p>
-              <p><strong>ICU & Emergency</strong> Departments</p>
-              </div>
-          </div>
-
-        </div>
+        <ul className="personal-stats">
+          {FOCUS_AREAS.map((area) => (
+            <li key={area.title} className="focus-card">
+              <h3>
+                <span className="focus-icon">
+                  <Icon name={area.icon} size={20} />
+                </span>
+                {area.title}
+              </h3>
+              <ul>
+                {area.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

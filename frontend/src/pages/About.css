@@ -1,21 +1,58 @@
 .about {
-  padding: 40px 0;
+  padding-bottom: 88px;
 }
 
-.about-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
+.about-section {
+  padding: 72px 0 0;
 }
 
-.about-header {
-  text-align: center;
-  margin-bottom: 60px;
+.independence-notice {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-top: 40px;
+  padding: 28px 32px;
+  background-color: var(--notice-bg);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--notice-border);
+  border-radius: var(--radius-lg);
 }
 
-.about-intro {
-  font-size: 1.125rem;
-  max-width: 600px;
-  margin: 0 auto;
-  color: var(--text-secondary);
+.independence-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.independence-notice h2 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.independence-notice p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+  .about {
+    padding-bottom: 56px;
+  }
+
+  .about-section {
+    padding-top: 56px;
+  }
+
+  .independence-notice {
+    flex-direction: column;
+    padding: 24px 20px;
+    gap: 12px;
+  }
 }
