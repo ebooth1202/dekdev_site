@@ -6,6 +6,7 @@ class ContactRequest(BaseModel):
     name: str
     email: EmailStr
     subject: Optional[str] = ""
+    interest: Optional[str] = ""
     message: str
 
     @validator('name')
@@ -32,6 +33,13 @@ class ContactRequest(BaseModel):
     def subject_validation(cls, v):
         if v and len(v.strip()) > 200:
             raise ValueError('Subject must be less than 200 characters')
+        return v.strip() if v else ""
+
+    @validator('interest')
+    def interest_validation(cls, v):
+        # Optional "I'm interested in..." choice from the contact form
+        if v and len(v.strip()) > 100:
+            raise ValueError('Interest must be less than 100 characters')
         return v.strip() if v else ""
 
     @validator('email')

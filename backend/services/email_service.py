@@ -1,3 +1,4 @@
+import html
 import smtplib
 import logging
 from email.mime.text import MIMEText
@@ -22,6 +23,13 @@ class EmailService:
     def create_email_content(self, contact_data: ContactRequest) -> Dict[str, str]:
         """Create both HTML and plain text versions of the email"""
 
+        # Escape visitor-supplied values for the HTML version
+        safe_name = html.escape(contact_data.name)
+        safe_email = html.escape(str(contact_data.email))
+        safe_subject = html.escape(contact_data.subject or 'No subject provided')
+        safe_interest = html.escape(contact_data.interest or 'Not specified')
+        safe_message = html.escape(contact_data.message).replace(chr(10), '<br>')
+
         # Plain text version
         text_content = f"""
 New Contact Form Submission
@@ -29,12 +37,13 @@ New Contact Form Submission
 From: {contact_data.name}
 Email: {contact_data.email}
 Subject: {contact_data.subject or 'No subject provided'}
+Interested in: {contact_data.interest or 'Not specified'}
 
 Message:
 {contact_data.message}
 
 ---
-Sent from your portfolio website contact form
+Sent from the On Dek Solutions website contact form
 Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 """
 
@@ -64,28 +73,32 @@ Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 
         <div class="content">
             <div class="field">
-                <span class="label">Name:</span> {contact_data.name}
+                <span class="label">Name:</span> {safe_name}
             </div>
 
             <div class="field">
                 <span class="label">Email:</span> 
-                <a href="mailto:{contact_data.email}">{contact_data.email}</a>
+                <a href="mailto:{safe_email}">{safe_email}</a>
             </div>
 
             <div class="field">
-                <span class="label">Subject:</span> {contact_data.subject or 'No subject provided'}
+                <span class="label">Subject:</span> {safe_subject}
+            </div>
+
+            <div class="field">
+                <span class="label">Interested in:</span> {safe_interest}
             </div>
 
             <div class="field">
                 <span class="label">Message:</span>
                 <div class="message-content">
-                    {contact_data.message.replace(chr(10), '<br>')}
+                    {safe_message}
                 </div>
             </div>
         </div>
 
         <div class="footer">
-            <p>Sent from your portfolio website contact form</p>
+            <p>Sent from the On Dek Solutions website contact form</p>
             <p>Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</p>
         </div>
     </div>
@@ -106,7 +119,7 @@ Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 
             # Create message
             msg = MIMEMultipart('alternative')
-            msg['Subject'] = f"Portfolio Contact: {contact_data.subject or 'New Message from ' + contact_data.name}"
+            msg['Subject'] = f"On Dek Solutions Contact: {contact_data.subject or 'New Message from ' + contact_data.name}"
             msg['From'] = self.email_from
             msg['To'] = self.email_to
             msg['Reply-To'] = contact_data.email
@@ -170,22 +183,35 @@ Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
         try:
             # Create confirmation message
             msg = MIMEMultipart('alternative')
-            msg['Subject'] = "Thank you for contacting DekDev"
+            msg['Subject'] = "Thank you for contacting On Dek Solutions"
             msg['From'] = self.email_from
             msg['To'] = contact_data.email
+
+            interest_line = (
+                f"You mentioned you're interested in: {contact_data.interest}\n\n"
+                if contact_data.interest else ""
+            )
+            safe_name = html.escape(contact_data.name)
+            safe_preview = html.escape(
+                f"{contact_data.message[:200]}{'...' if len(contact_data.message) > 200 else ''}"
+            )
+            interest_html = (
+                f"<p><strong>Interested in:</strong> {html.escape(contact_data.interest)}</p>"
+                if contact_data.interest else ""
+            )
 
             # Confirmation content
             text_content = f"""
 Hi {contact_data.name},
 
-Thank you for reaching out! I've received your message and will get back to you as soon as possible.
+Thank you for reaching out! I've received your message and will reply within 1-2 business days.
 
-Your message:
+{interest_line}Your message:
 "{contact_data.message[:200]}{'...' if len(contact_data.message) > 200 else ''}"
 
 Best regards,
 Ethan Booth
-DekDev
+On Dek Solutions
 """
 
             html_content = f"""
@@ -203,20 +229,21 @@ DekDev
 <body>
     <div class="container">
         <div class="header">
-            <h2>Thank you for contacting DekDev!</h2>
+            <h2>Thank you for contacting On Dek Solutions!</h2>
         </div>
 
         <div class="content">
-            <p>Hi {contact_data.name},</p>
+            <p>Hi {safe_name},</p>
 
-            <p>Thank you for reaching out! I've received your message and will get back to you as soon as possible.</p>
+            <p>Thank you for reaching out! I've received your message and will reply within 1-2 business days.</p>
 
+            {interest_html}
             <p><strong>Your message:</strong></p>
-            <p>"{contact_data.message[:200]}{'...' if len(contact_data.message) > 200 else ''}"</p>
+            <p>"{safe_preview}"</p>
 
             <p>Best regards,<br>
             Ethan Booth<br>
-            DekDev</p>
+            On Dek Solutions</p>
         </div>
     </div>
 </body>

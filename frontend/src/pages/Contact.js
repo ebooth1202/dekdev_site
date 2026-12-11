@@ -1,18 +1,39 @@
 import React, { useEffect, useState } from 'react';
 import Analytics from '../services/Analytics';
+import Icon from '../components/common/Icon';
+import { SITE } from '../config/site';
 import './Contact.css';
 import { API_ENDPOINTS } from '../config/api';
 
-const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+const INTEREST_OPTIONS = [
+  'AI Literacy & Coaching',
+  'AI Opportunity Assessment',
+  'AI Implementation',
+  'Ongoing support',
+  'Not sure yet'
+];
 
-  // Add loading state for better UX
+const EMPTY_FORM = {
+  name: '',
+  email: '',
+  interest: '',
+  subject: '',
+  message: ''
+};
+
+// FastAPI validation errors arrive as a list of {msg} objects; plain errors as a string.
+const readError = (result) => {
+  const detail = result && (result.detail || result.message);
+  if (Array.isArray(detail)) {
+    return detail.map((d) => (d.msg || '').replace(/^Value error, /, '')).filter(Boolean).join(' ');
+  }
+  return typeof detail === 'string' ? detail : '';
+};
+
+const Contact = () => {
+  const [formData, setFormData] = useState(EMPTY_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState(null); // { type: 'success' | 'error', message }
 
   useEffect(() => {
     Analytics.trackPageView('/contact');
@@ -27,176 +48,233 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // Prevent double submission
     if (isSubmitting) return;
 
     setIsSubmitting(true);
+    setStatus(null);
 
     try {
-      // Track analytics before submission (in case of failure)
       Analytics.trackEvent('contact_form_submit_attempt', {
         hasSubject: !!formData.subject,
+        interest: formData.interest || 'none',
         messageLength: formData.message.length
       });
 
       const response = await fetch(API_ENDPOINTS.contact, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/json'
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(formData)
       });
 
-      const result = await response.json();
-
-      if (response.ok) {
-        // SUCCESS: Reset form and show success message
-        setFormData({
-          name: '',
-          email: '',
-          subject: '',
-          message: ''
-        });
-
-        // Track successful submission
-        Analytics.trackEvent('contact_form_submit_success', formData);
-
-        alert(result.message || 'Thank you for your message! I\'ll get back to you soon.');
-
-      } else {
-        // ERROR: Keep form data, show error message
-        Analytics.trackEvent('contact_form_submit_error', {
-          error: result.detail || 'Unknown error',
-          statusCode: response.status
-        });
-
-        alert(result.detail || 'Error sending message. Please try again.');
+      let result = {};
+      try {
+        result = await response.json();
+      } catch (parseError) {
+        result = {};
       }
 
+      if (response.ok) {
+        setFormData(EMPTY_FORM);
+        Analytics.trackEvent('contact_form_submit_success', {
+          interest: formData.interest || 'none'
+        });
+        setStatus({
+          type: 'success',
+          message:
+            result.message ||
+            "Thanks for reaching out! I'll reply within 1–2 business days."
+        });
+      } else {
+        Analytics.trackEvent('contact_form_submit_error', {
+          error: readError(result) || 'Unknown error',
+          statusCode: response.status
+        });
+        setStatus({
+          type: 'error',
+          message: readError(result) || 'Something went wrong sending your message. Please try again.'
+        });
+      }
     } catch (error) {
-      // NETWORK ERROR: Keep form data, show network error
-      console.error('Network error:', error);
-
       Analytics.trackEvent('contact_form_submit_network_error', {
         error: error.message
       });
-
-      alert('Network error. Please check your connection and try again.');
-
+      setStatus({
+        type: 'error',
+        message: `Network error. Please check your connection and try again, or email me at ${SITE.email}.`
+      });
     } finally {
-      // Always re-enable the submit button
       setIsSubmitting(false);
     }
   };
 
   return (
     <div className="contact">
-      <div className="contact-container">
-        <div className="contact-header">
-          <h1>Get In Touch</h1>
-          <p>Let's discuss your next project or potential collaboration</p>
-        </div>
+      <header className="page-header container">
+        <p className="eyebrow">Contact</p>
+        <h1>Let's talk about where AI fits in your business.</h1>
+        <p>Tell me a bit about you or your business and I'll reply within 1–2 business days.</p>
+      </header>
 
-        <div className="contact-content">
-          <div className="contact-info">
-            <h2>Contact Information</h2>
-            <div className="contact-item">
-              <span className="contact-icon">📧</span>
+      <div className="container contact-content">
+        <section className="contact-info" aria-labelledby="contact-info-heading">
+          <h2 id="contact-info-heading">Contact information</h2>
+          <ul>
+            <li className="contact-item">
+              <span className="contact-icon">
+                <Icon name="mail" size={22} />
+              </span>
               <div>
                 <h3>Email</h3>
-                <p>ebooth@dekdevs.com</p>
+                <a href={`mailto:${SITE.email}`}>
+                  {SITE.email.split('@')[0]}@<wbr />
+                  {SITE.email.split('@')[1]}
+                </a>
               </div>
-            </div>
+            </li>
 
-            <div className="contact-item">
-              <span className="contact-icon">💼</span>
+            <li className="contact-item">
+              <span className="contact-icon">
+                <Icon name="linkedin" size={20} />
+              </span>
               <div>
                 <h3>LinkedIn</h3>
-                <p>https://www.linkedin.com/in/ethan-booth-7bb00499/</p>
+                <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+                  linkedin.com/in/<wbr />
+                  {SITE.linkedinLabel.replace('linkedin.com/in/', '')}
+                </a>
               </div>
-            </div>
+            </li>
 
-            <div className="contact-item">
-              <span className="contact-icon">📂</span>
+            <li className="contact-item">
+              <span className="contact-icon">
+                <Icon name="github" size={20} />
+              </span>
               <div>
                 <h3>GitHub</h3>
-                <p>github.com/ebooth1202</p>
+                <a href={SITE.github} target="_blank" rel="noopener noreferrer">
+                  {SITE.githubLabel}
+                </a>
               </div>
-            </div>
+            </li>
 
-            <div className="contact-item">
-              <span className="contact-icon">📍</span>
+            <li className="contact-item">
+              <span className="contact-icon">
+                <Icon name="pin" size={22} />
+              </span>
               <div>
-                <h3>Charlotte, NC</h3>
+                <h3>{SITE.location}</h3>
                 <p>Available for remote work</p>
               </div>
-            </div>
-          </div>
+            </li>
+          </ul>
+        </section>
 
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <h2>Send Message</h2>
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <h2>Send a message</h2>
 
+          <div className="form-row">
             <div className="form-group">
-              <label htmlFor="name">Name *</label>
+              <label htmlFor="name">
+                Name <span aria-hidden="true">*</span>
+              </label>
               <input
                 type="text"
                 id="name"
                 name="name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 required
+                minLength={2}
+                maxLength={100}
                 disabled={isSubmitting}
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="email">Email *</label>
+              <label htmlFor="email">
+                Email <span aria-hidden="true">*</span>
+              </label>
               <input
                 type="email"
                 id="email"
                 name="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 required
                 disabled={isSubmitting}
               />
             </div>
+          </div>
 
-            <div className="form-group">
-              <label htmlFor="subject">Subject</label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                value={formData.subject}
-                onChange={handleChange}
-                disabled={isSubmitting}
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="message">Message *</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                disabled={isSubmitting}
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="btn btn-primary"
+          <div className="form-group">
+            <label htmlFor="interest">
+              I'm interested in… <span className="optional">(optional)</span>
+            </label>
+            <select
+              id="interest"
+              name="interest"
+              value={formData.interest}
+              onChange={handleChange}
               disabled={isSubmitting}
             >
-              {isSubmitting ? 'Sending...' : 'Send Message'}
-            </button>
-          </form>
-        </div>
+              <option value="">Choose one</option>
+              {INTEREST_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="subject">
+              Subject <span className="optional">(optional)</span>
+            </label>
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              value={formData.subject}
+              onChange={handleChange}
+              maxLength={200}
+              disabled={isSubmitting}
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="message">
+              Message <span aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              value={formData.message}
+              onChange={handleChange}
+              required
+              minLength={10}
+              maxLength={2000}
+              disabled={isSubmitting}
+              placeholder="A little about you or your business, and what you'd like AI to help with."
+            />
+          </div>
+
+          <div
+            className={`form-status ${status ? `form-status--${status.type}` : ''}`}
+            role={status && status.type === 'error' ? 'alert' : 'status'}
+            aria-live="polite"
+          >
+            {status && status.message}
+          </div>
+
+          <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
+            {isSubmitting ? 'Sending…' : 'Send message'}
+          </button>
+        </form>
       </div>
     </div>
   );
