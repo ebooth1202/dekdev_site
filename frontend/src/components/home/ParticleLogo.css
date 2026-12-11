@@ -1,0 +1,9 @@
+.particle-logo {
+  width: 100%;
+}
+
+.particle-logo canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.4 / 1;
+}

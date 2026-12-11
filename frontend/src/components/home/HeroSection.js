@@ -2,6 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { SITE } from '../../config/site';
+import ParticleLogo from './ParticleLogo';
 import './HeroSection.css';
 
 const STATS = [
@@ -40,15 +41,7 @@ const HeroSection = () => {
           </div>
 
           <div className="hero-image">
-            <div className="photo-container">
-              <img
-                src="/professional-photo.jpg"
-                alt="Ethan Booth"
-                className="professional-photo"
-                width="320"
-                height="320"
-              />
-            </div>
+            <ParticleLogo />
           </div>
         </div>
 

@@ -24,10 +24,11 @@ const Header = () => {
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="header-container">
-        {/* Logo files live in public/: swap logo.svg / logo-dark.svg for final artwork. */}
+        {/* The ODS monogram (public/mark.svg, mark-dark.svg). The full wordmark lives in the
+            Home hero as the interactive dot logo. Swap these files for final artwork. */}
         <Link to="/" className="logo" aria-label="On Dek Solutions home">
-          <img src="/logo.svg" alt="On Dek Solutions" className="logo-image logo-image--light" />
-          <img src="/logo-dark.svg" alt="" aria-hidden="true" className="logo-image logo-image--dark" />
+          <img src="/mark.svg" alt="On Dek Solutions" className="logo-image logo-image--light" />
+          <img src="/mark-dark.svg" alt="" aria-hidden="true" className="logo-image logo-image--dark" />
         </Link>
 
         <div className="header-actions">

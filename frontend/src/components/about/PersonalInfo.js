@@ -58,6 +58,17 @@ const PersonalInfo = () => {
           </p>
         </div>
 
+        <div className="personal-side">
+          <figure className="about-photo">
+            <div className="about-photo-ring">
+              <img src="/professional-photo.jpg" alt="Ethan Booth" width="240" height="240" />
+            </div>
+            <figcaption>
+              <strong>Ethan Booth</strong>
+              <span>Founder, On Dek Solutions</span>
+            </figcaption>
+          </figure>
+
         <ul className="personal-stats">
           {FOCUS_AREAS.map((area) => (
             <li key={area.title} className="focus-card">
@@ -75,6 +86,7 @@ const PersonalInfo = () => {
             </li>
           ))}
         </ul>
+        </div>
       </div>
     </section>
   );
