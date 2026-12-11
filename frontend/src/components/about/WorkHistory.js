@@ -28,9 +28,9 @@ const workExperience = [
     ]
   },
   {
-    id: 'advanced-transportation',
+    id: 'tbk-global',
     title: 'Operations Director | Project Management',
-    company: 'Advanced Transportation LLC',
+    company: 'TBK Global',
     period: '2022 – 2025',
     type: 'operations',
     description:
