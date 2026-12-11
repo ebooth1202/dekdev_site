@@ -66,7 +66,8 @@ Since September 2025, Ethan has worked as a **Senior AI Designer at Centric Cons
 **Patient Logistics - Advocate Health** | 2025
 - Worked in patient logistics. This role has ended.
 
-**Operations Director / Project Manager - a transportation and logistics company** | 2022 - 2025
+**Operations Director / Project Manager - TBK Global** | 2022 - 2025
+- TBK Global is a transportation and logistics company. This role has ended.
 - Led operations across multiple business units, including strategy and execution.
 - Grew the business's gross income by more than 500%.
 - Led a full overhaul of the company's Transportation Management System (TMS): research, selection, and implementation.
