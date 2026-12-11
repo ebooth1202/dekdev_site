@@ -63,13 +63,19 @@ if os.path.exists("build"):
         return FileResponse("build/index.html")
 
 
-    # Catch all routes and serve React app (for client-side routing)
+    BUILD_DIR = Path("build").resolve()
+
+    # Catch all routes: serve real files from the build root (logo, favicon,
+    # photo, manifest, og-image...), otherwise the React app for client-side routing
     @app.get("/{path:path}")
     async def serve_react_app_routes(path: str):
         # Don't interfere with API routes
         if path.startswith("api/"):
             return JSONResponse({"detail": "Not found"}, status_code=404)
-        return FileResponse("build/index.html")
+        candidate = (BUILD_DIR / path).resolve()
+        if candidate.is_file() and BUILD_DIR in candidate.parents:
+            return FileResponse(candidate)
+        return FileResponse(BUILD_DIR / "index.html")
 else:
     @app.get("/")
     async def root():
