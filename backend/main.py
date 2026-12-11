@@ -31,7 +31,9 @@ app.add_middleware(
 
 # Canonical host redirect. Off by default: it only runs when the CANONICAL_HOST
 # env var is set (e.g. "www.ondeksolutions.org"). Any request whose Host header
-# differs gets a 301 to the same path and query on the canonical host.
+# differs, or that arrived over plain http, gets a 301 to the same path and
+# query on https://<canonical host>. (The bare ondeksolutions.org is a Heroku
+# domain too, so this is what forwards it to www.)
 # /health and /api/* are exempt: health checks keep working, and API calls from
 # a page still open on an old host are answered in place (browsers replay a
 # redirected POST as a GET, which broke the contact form). Any other non-GET
@@ -43,10 +45,10 @@ async def canonical_host_redirect(request: Request, call_next):
     path = request.url.path
     if canonical_host and path != "/health" and not path.startswith("/api/"):
         host = request.headers.get("host", "").strip().lower()
-        if host != canonical_host:
-            # Heroku terminates TLS at the router and sets X-Forwarded-Proto
-            scheme = request.headers.get("x-forwarded-proto", request.url.scheme)
-            target = f"{scheme}://{canonical_host}{request.url.path}"
+        # Heroku terminates TLS at the router and sets X-Forwarded-Proto
+        insecure = request.headers.get("x-forwarded-proto", "").lower() == "http"
+        if host != canonical_host or insecure:
+            target = f"https://{canonical_host}{request.url.path}"
             if request.url.query:
                 target += f"?{request.url.query}"
             status = 301 if request.method in ("GET", "HEAD") else 308
