@@ -3,6 +3,7 @@ import smtplib
 import logging
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+from email.utils import formataddr
 from datetime import datetime
 from typing import Dict, Any
 from config.settings import settings
@@ -119,8 +120,11 @@ Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 
             # Create message
             msg = MIMEMultipart('alternative')
-            msg['Subject'] = f"On Dek Solutions Contact: {contact_data.subject or 'New Message from ' + contact_data.name}"
-            msg['From'] = self.email_from
+            # Easy to spot in the inbox: "ODS Contact Submission: Sam Rivera - <subject>"
+            kind = 'ODS Call Request' if contact_data.interest == 'Talk it through on a call' else 'ODS Contact Submission'
+            subject = f"{kind}: {contact_data.name}" + (f" - {contact_data.subject}" if contact_data.subject else '')
+            msg['Subject'] = ' '.join(subject.split())
+            msg['From'] = formataddr((kind, self.email_from))
             msg['To'] = self.email_to
             msg['Reply-To'] = contact_data.email
 
