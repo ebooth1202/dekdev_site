@@ -1,10 +1,8 @@
 // src/pages/Home.js
 import React, { useEffect } from 'react';
 import HeroSection from '../components/home/HeroSection';
-import SkillsOverview from '../components/home/SkillsOverview';
-import FeaturedProjects from '../components/home/FeaturedProjects';
+import ServicesPreview from '../components/home/ServicesPreview';
 import Analytics from '../services/Analytics';
-import './Home.css';
 
 const Home = () => {
   useEffect(() => {
@@ -14,8 +12,7 @@ const Home = () => {
   return (
     <div className="home">
       <HeroSection />
-      <SkillsOverview />
-      {/*<FeaturedProjects />*/}
+      <ServicesPreview />
     </div>
   );
 };
