@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import Icon from '../components/common/Icon';
 import { SITE } from '../config/site';
 import './Contact.css';
 import { API_ENDPOINTS } from '../config/api';
 
+const SNAPSHOT = 'Free workflow snapshot';
+
 const INTEREST_OPTIONS = [
+  SNAPSHOT,
   'AI Literacy & Coaching',
   'AI Opportunity Assessment',
   'AI Implementation',
@@ -30,9 +34,17 @@ const readError = (result) => {
 };
 
 const Contact = () => {
-  const [formData, setFormData] = useState(EMPTY_FORM);
+  const { search } = useLocation();
+  // /contact?interest=snapshot (from the Services page) starts as a snapshot request.
+  const [formData, setFormData] = useState(() =>
+    new URLSearchParams(search).get('interest') === 'snapshot'
+      ? { ...EMPTY_FORM, interest: SNAPSHOT, subject: 'Free workflow snapshot request' }
+      : EMPTY_FORM
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null); // { type: 'success' | 'error', message }
+
+  const isSnapshot = formData.interest === SNAPSHOT;
 
   const handleChange = (e) => {
     setFormData({
@@ -151,7 +163,15 @@ const Contact = () => {
         </section>
 
         <form className="contact-form" onSubmit={handleSubmit}>
-          <h2>Send a message</h2>
+          <h2>{isSnapshot ? 'Request your free workflow snapshot' : 'Send a message'}</h2>
+
+          {isSnapshot && (
+            <p className="snapshot-note">
+              I'll email you the snapshot questionnaire within 1–2 business days, then we'll set up
+              a 30-minute intro call. To help me tailor it, tell me what your business does, about
+              how many people work in it, and which task takes up the most time.
+            </p>
+          )}
 
           <div className="form-row">
             <div className="form-group">
@@ -238,7 +258,11 @@ const Contact = () => {
               minLength={10}
               maxLength={2000}
               disabled={isSubmitting}
-              placeholder="A little about you or your business, and what you'd like AI to help with."
+              placeholder={
+                isSnapshot
+                  ? 'What your business does, how many people work in it, and the task that eats up the most time.'
+                  : "A little about you or your business, and what you'd like AI to help with."
+              }
             />
           </div>
 
@@ -251,7 +275,7 @@ const Contact = () => {
           </div>
 
           <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-            {isSubmitting ? 'Sending…' : 'Send message'}
+            {isSubmitting ? 'Sending…' : isSnapshot ? 'Request snapshot' : 'Send message'}
           </button>
         </form>
       </div>

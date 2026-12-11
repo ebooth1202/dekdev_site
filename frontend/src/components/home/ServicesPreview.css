@@ -60,7 +60,20 @@
 }
 
 .services-preview-cta {
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 28px;
+}
+
+.services-preview-pricing {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.services-preview-pricing:hover {
+  color: var(--accent-hover);
 }
 
 @media (max-width: 1024px) {

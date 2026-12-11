@@ -31,6 +31,55 @@ const STEPS = [
   }
 ];
 
+// Packages and pricing. No prices yet: each card's `pricing` line is where a
+// "Starting at $___" figure can go later.
+const PACKAGES = [
+  {
+    id: 'learn',
+    icon: 'literacy',
+    name: 'Learn',
+    tagline: 'Get you and your team confident with AI.',
+    includes: [
+      'One-on-one coaching sessions',
+      'Half-day, hands-on team workshops',
+      'Built around the tools you already use'
+    ],
+    pricing: 'Per session or multi-session package'
+  },
+  {
+    id: 'apply',
+    icon: 'implementation',
+    name: 'Apply',
+    tagline: 'Put AI to work on a real problem in your business.',
+    includes: [
+      'Snapshot review: a working session and a written plan with your top three wins',
+      'Quick-win setup: one workflow built, tested and handed off',
+      'Your review fee is credited toward setup if you go ahead within 30 days'
+    ],
+    pricing: 'Fixed quote per project',
+    featured: 'Most common starting point'
+  },
+  {
+    id: 'grow',
+    icon: 'enablement',
+    name: 'Grow',
+    tagline: 'A dependable AI partner as your business grows.',
+    includes: [
+      'Reserved hours each month, so help is there when you need it',
+      'A change or new use case each month',
+      'Hourly help for quick questions'
+    ],
+    pricing: 'Monthly plan or hourly'
+  }
+];
+
+const TERMS = [
+  'Terms shaped around your needs',
+  'Start with the AI tools you already pay for',
+  'A clear quote before any work begins',
+  'Deposit up front, balance on delivery'
+];
+
 const Services = () => {
   const { hash } = useLocation();
 
@@ -50,6 +99,9 @@ const Services = () => {
           Four ways to work together, from a single coaching session to hands-on setup and ongoing
           support. Every engagement is scoped small and explained in plain English.
         </p>
+        <Link to="/services#pricing" className="pricing-jump">
+          See packages and pricing <Icon name="arrow" size={16} />
+        </Link>
       </header>
 
       <section className="container" aria-label="Services">
@@ -103,6 +155,87 @@ const Services = () => {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="section pricing" id="pricing" aria-labelledby="pricing-heading">
+        <div className="container">
+          <div className="section-header">
+            <p className="eyebrow">Packages and pricing</p>
+            <h2 id="pricing-heading">AI help that fits your business and your budget</h2>
+            <p>
+              No one-size-fits-all pricing. Start with a free workflow snapshot, then choose the
+              package, or mix of packages, that fits. You'll always see a clear quote before any
+              work begins.
+            </p>
+          </div>
+
+          <div className="snapshot-card">
+            <span className="service-icon">
+              <Icon name="assessment" size={26} />
+            </span>
+            <div className="snapshot-text">
+              <p className="snapshot-label">Start here</p>
+              <h3>Free workflow snapshot</h3>
+              <p>
+                Request a short questionnaire about how your work gets done today, followed by a
+                30-minute intro call. We'll see where AI could help before you spend anything.
+              </p>
+            </div>
+            <Link to="/contact?interest=snapshot" className="btn btn-primary">
+              Request your free snapshot
+            </Link>
+          </div>
+
+          <ul className="packages-grid">
+            {PACKAGES.map((pkg) => (
+              <li
+                key={pkg.id}
+                id={`package-${pkg.id}`}
+                className={`package-card${pkg.featured ? ' package-card-featured' : ''}`}
+              >
+                <div className="package-card-top">
+                  <span className="service-icon">
+                    <Icon name={pkg.icon} size={24} />
+                  </span>
+                  {pkg.featured && <span className="package-badge">{pkg.featured}</span>}
+                </div>
+                <h3>{pkg.name}</h3>
+                <p className="package-tagline">{pkg.tagline}</p>
+                <ul className="package-includes">
+                  {pkg.includes.map((item) => (
+                    <li key={item}>
+                      <Icon name="check" size={16} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="package-pricing">{pkg.pricing}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flexible-terms">
+            <div className="flexible-terms-text">
+              <h3>Flexible by design</h3>
+              <p>
+                Every engagement is shaped around what you need, not a fixed contract. A monthly
+                plan reserves time on my calendar for you, so help is there when you need it.
+                That's the reason for an ongoing commitment, not to lock you in. Your plan can
+                grow, shrink or pause as your business changes.
+              </p>
+            </div>
+            <ul className="terms-list">
+              {TERMS.map((term) => (
+                <li key={term}>
+                  <span className="audience-check">
+                    <Icon name="check" size={16} />
+                  </span>
+                  {term}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

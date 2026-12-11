@@ -36,6 +36,9 @@ const ServicesPreview = () => {
           <Link to="/services" className="btn btn-secondary">
             See all services
           </Link>
+          <Link to="/services#pricing" className="services-preview-pricing">
+            See packages and pricing
+          </Link>
         </div>
       </div>
     </section>

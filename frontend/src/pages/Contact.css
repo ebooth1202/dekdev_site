@@ -185,3 +185,14 @@
     width: 100%;
   }
 }
+
+/* Shown when the form is a free workflow snapshot request */
+.snapshot-note {
+  margin: -4px 0 20px;
+  padding: 14px 16px;
+  background-color: var(--notice-bg);
+  border-left: 3px solid var(--notice-border);
+  border-radius: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
