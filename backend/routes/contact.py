@@ -88,7 +88,7 @@ async def submit_contact_form(
 
         return ContactResponse(
             success=True,
-            message="Thank you for your message! I'll get back to you soon.",
+            message="Thank you for reaching out to On Dek Solutions! I'll be in touch within 1–2 business days.",
             timestamp=datetime.now().isoformat()
         )
 

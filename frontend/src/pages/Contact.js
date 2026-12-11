@@ -46,8 +46,9 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null); // { type: 'success' | 'error', message }
-  // After a general message, offer the snapshot.
-  const [offer, setOffer] = useState(false);
+  // After any message, offer the snapshot as a friendly reminder. Holds the interest they
+  // picked ('' if none), so the wording can fit; null once dismissed or before sending.
+  const [offer, setOffer] = useState(null);
 
   const isSnapshot = formData.interest === SNAPSHOT;
   const isTalk = formData.interest === TALK;
@@ -83,13 +84,16 @@ const Contact = () => {
       }
 
       if (response.ok) {
-        setOffer(!isSnapshot && !isTalk);
+        const firstName = formData.name.trim().split(/\s+/)[0];
+        setOffer(formData.interest);
         setFormData(EMPTY_FORM);
         setStatus({
           type: 'success',
-          message:
-            result.message ||
-            "Thanks for reaching out! I'll reply within 1–2 business days."
+          message: `Thank you${firstName ? `, ${firstName},` : ''} for reaching out to On Dek Solutions! ${
+            isTalk
+              ? "I'll be in touch within 1–2 business days to set up our call."
+              : "I'll be in touch within 1–2 business days."
+          }`
         });
       } else {
         setStatus({
@@ -297,19 +301,27 @@ const Contact = () => {
             {status && status.message}
           </div>
 
-          {offer && (
+          {offer !== null && (
             <div className="snapshot-offer" role="region" aria-label="Free workflow snapshot">
-              <h3>Want to give me a head start?</h3>
+              <h3>
+                {offer === SNAPSHOT
+                  ? 'Ready when you are'
+                  : offer === TALK
+                    ? 'Optional: a head start before our call'
+                    : 'Want to give me a head start?'}
+              </h3>
               <p>
-                The free Workflow Snapshot takes about 10 minutes, mostly taps. It shows me how your
-                business runs today, so our first call can start with specifics instead of "so, tell
-                me about your business."
+                {offer === SNAPSHOT
+                  ? "You don't need to wait for my reply. The free Workflow Snapshot takes about 10 minutes, mostly taps, and you can start it right now."
+                  : offer === TALK
+                    ? "No need to fill anything in, we'll cover it on the call. But if you have 10 minutes, the free Workflow Snapshot lets me read up on your business before we talk."
+                    : 'The free Workflow Snapshot takes about 10 minutes, mostly taps. It shows me how your business runs today, so our first call can start with specifics instead of "so, tell me about your business."'}
               </p>
               <div className="snapshot-offer-actions">
                 <a href={SITE.snapshotUrl} className="btn btn-primary">
                   Start the snapshot
                 </a>
-                <button type="button" className="snapshot-offer-dismiss" onClick={() => setOffer(false)}>
+                <button type="button" className="snapshot-offer-dismiss" onClick={() => setOffer(null)}>
                   No thanks
                 </button>
               </div>
