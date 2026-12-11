@@ -121,7 +121,7 @@ const Services = () => {
         </ul>
       </section>
 
-      <section className="section">
+      <section className="section" data-track-section="Who I work with">
         <div className="container audience">
           <div className="audience-text">
             <p className="eyebrow">Who I work with</p>
@@ -244,7 +244,7 @@ const Services = () => {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" data-track-section="Closing call to action">
         <div className="container">
           <div className="cta-panel">
             <h2>Not sure where AI fits yet? That's what the snapshot is for.</h2>

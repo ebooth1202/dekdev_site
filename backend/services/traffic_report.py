@@ -165,9 +165,24 @@ def build_report(day: date) -> Dict[str, str]:
         + (f' &nbsp;<span style="color:{MUTED}">({snap["link_clicks"]} clicked through from the main site)</span>' if snap["link_clicks"] else "")
         + "</p>")
 
-    other_events = [ev for ev in s["events"] if not ev["name"].startswith("snapshot_")]
-    ev_names = {"contact_submit": "Contact form sent", "chat_open": "Chat opened"}
-    events_html = table("Actions", ["Action", "Count"], [[ev_names.get(ev["name"], ev["name"]), ev["count"]] for ev in other_events]) if other_events else ""
+    steps = {r["step"]: r["visitors"] for r in s.get("snapshot_steps", [])}
+    if steps:
+        names = ["About you", "Your tools", "How work flows", "AI today", "Where you want to go", "Review"]
+        trail = " &rarr; ".join(f'{e(names[i - 1])} <b>{steps.get(i, 0)}</b>' for i in range(1, 7))
+        snap_html += (f'<p style="font-size:13px;color:{MUTED};margin:6px 0 0">How far they got: {trail} '
+                      f'&rarr; Sent <b>{snap["submits"]}</b></p>')
+
+    fm = s.get("forms") or {}
+    action_rows = []
+    if fm.get("contact_starts") or fm.get("contact_sends"):
+        action_rows.append(["Contact form", f'{fm.get("contact_starts", 0)} started, {fm.get("contact_sends", 0)} sent'])
+    if fm.get("chat_visitors") or fm.get("chat_messages"):
+        action_rows.append(["Chat assistant", f'{fm.get("chat_visitors", 0)} opened it, {fm.get("chat_messages", 0)} messages'])
+    events_html = table("Forms and chat", ["", "Today"], action_rows) if action_rows else ""
+
+    clicks = [[c["label"], page_label(c["site"], c["path"]) + (f' · {c["section"]}' if c["section"] else ""),
+               c["clicks"]] for c in s.get("clicks", [])[:8]]
+    clicks_html = table("What people clicked", ["Link or button", "Where", "Clicks"], clicks, "No clicks recorded.")
 
     html_body = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>{e(subject)}</title></head>
 <body style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
@@ -184,6 +199,7 @@ def build_report(day: date) -> Dict[str, str]:
   {snap_html}
   {hours_html}
   {table("Top pages", ["Page", "Views", "Visitors", "Avg time"], pages)}
+  {clicks_html}
   {table("Where visitors came from", ["Source", "Visitors", "Visits"], sources)}
   {table("Devices", ["Device", "Visitors"], devices)}
   {table("Rough location (from time zone)", ["Region", "Visitors"], locations)}

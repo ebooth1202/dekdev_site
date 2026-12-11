@@ -31,13 +31,14 @@ SITES = {
 }
 OWN_HOSTS = {"ondeksolutions.org", "www.ondeksolutions.org", "start.ondeksolutions.org",
              "dekdev-portfolio-api-fe8baf3e040a.herokuapp.com"}
-EVENT_NAMES = {"snapshot_start", "snapshot_submit", "snapshot_link", "contact_submit", "chat_open"}
+EVENT_NAMES = {"snapshot_start", "snapshot_submit", "snapshot_link", "snapshot_step", "contact_start",
+               "contact_submit", "chat_open", "chat_message", "click"}
 BOT_RE = re.compile(
     r"bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|"
     r"embedly|quora link|whatsapp|python-|curl/|wget|httpclient|monitor|uptime|scan",
     re.I,
 )
-MAX_BODY = 4096
+MAX_BODY = 8192
 
 # Friendly names for common referrers (host suffix -> source)
 SOURCE_NAMES = [
@@ -126,6 +127,13 @@ def _clip(v: Any, n: int) -> Optional[str]:
     return s[:n] if s else None
 
 
+def _int(v: Any, lo: int, hi: int) -> Optional[int]:
+    try:
+        return max(lo, min(int(v), hi))
+    except (TypeError, ValueError):
+        return None
+
+
 def _source(ref_host: Optional[str], utm_source: Optional[str]) -> str:
     if utm_source:
         return utm_source.strip().lower()[:60]
@@ -209,18 +217,26 @@ async def collect(request: Request):
             }
             await _run(traffic_db.record_pageview, row)
         elif kind == "leave" and pv_id:
-            try:
-                ms = max(0, min(int(d.get("ms", 0)), 30 * 60 * 1000))
-            except (TypeError, ValueError):
-                ms = 0
-            if ms:
-                await _run(traffic_db.record_duration, pv_id, ms)
+            ms = _int(d.get("ms"), 0, 30 * 60 * 1000) or 0
+            scroll = _int(d.get("sd"), 0, 100)
+            sections: Dict[str, int] = {}
+            raw_sec = d.get("sec")
+            if isinstance(raw_sec, dict):
+                for k, v in list(raw_sec.items())[:40]:
+                    label, sec_ms = _clip(k, 80), _int(v, 0, 30 * 60 * 1000)
+                    if label and sec_ms and sec_ms >= 500:
+                        sections[label] = sec_ms
+            if ms or scroll or sections:
+                await _run(traffic_db.record_leave, pv_id, ms, scroll, sections)
         elif kind == "ev":
             name = _clip(d.get("n"), 40)
             if name in EVENT_NAMES:
+                path = (_clip(d.get("p"), 300) or "").split("?")[0].split("#")[0] or None
                 await _run(traffic_db.record_event, {
-                    "site": site, "name": name, "path": _clip(d.get("p"), 300),
+                    "site": site, "name": name, "path": path,
                     "visitor": await _visitor(ip, ua), "pv_id": pv_id,
+                    "label": _clip(d.get("lb"), 80), "section": _clip(d.get("sc"), 80),
+                    "target": _clip(d.get("tg"), 200), "value": _int(d.get("v"), 0, 1000),
                 })
     except Exception as exc:  # never let tracking break anything
         logger.warning(f"Traffic beacon not recorded: {exc}")

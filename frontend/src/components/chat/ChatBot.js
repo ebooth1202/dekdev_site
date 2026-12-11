@@ -54,6 +54,7 @@ const ChatBot = () => {
 
   const handleSendMessage = async (messageText) => {
     if (!messageText.trim()) return;
+    trackEvent('chat_message'); // counts messages only, never their text
 
     // Add user message
     const userMessage = {

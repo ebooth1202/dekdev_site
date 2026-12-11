@@ -7,7 +7,8 @@ hash can't be traced back to an IP or linked across days.
 
 Tables
   traffic_pageviews  one row per page view (duration filled in when the visitor leaves)
-  traffic_events     named events (snapshot_start, snapshot_submit, contact_submit, ...)
+  traffic_events     named events: clicks (label, section, target), snapshot steps (value), form/chat use
+  traffic_sections   seconds each part of a page was on screen, per page view
   traffic_salts      today's salt only
   traffic_reports    which daily emails were sent
 """
@@ -60,6 +61,21 @@ CREATE TABLE IF NOT EXISTS traffic_salts (
     day  DATE PRIMARY KEY,
     salt TEXT NOT NULL
 );
+ALTER TABLE traffic_pageviews ADD COLUMN IF NOT EXISTS scroll_pct INTEGER;
+ALTER TABLE traffic_events ADD COLUMN IF NOT EXISTS label   TEXT;
+ALTER TABLE traffic_events ADD COLUMN IF NOT EXISTS section TEXT;
+ALTER TABLE traffic_events ADD COLUMN IF NOT EXISTS target  TEXT;
+ALTER TABLE traffic_events ADD COLUMN IF NOT EXISTS value   INTEGER;
+CREATE TABLE IF NOT EXISTS traffic_sections (
+    pv_id   TEXT NOT NULL,
+    section TEXT NOT NULL,
+    ts      TIMESTAMPTZ NOT NULL DEFAULT now(),
+    site    TEXT NOT NULL,
+    path    TEXT NOT NULL,
+    ms      INTEGER NOT NULL,
+    PRIMARY KEY (pv_id, section)
+);
+CREATE INDEX IF NOT EXISTS traffic_sections_ts ON traffic_sections (ts);
 CREATE TABLE IF NOT EXISTS traffic_reports (
     day     DATE PRIMARY KEY,
     sent_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -136,20 +152,34 @@ def record_pageview(row: Dict[str, Any]) -> None:
         )
 
 
-def record_duration(pv_id: str, ms: int) -> None:
+def record_leave(pv_id: str, ms: int, scroll_pct: Optional[int], sections: Dict[str, int]) -> None:
+    """Time on page, deepest scroll and time per section. Repeat beacons carry running totals."""
     with pool().connection() as conn:
-        conn.execute(
-            """UPDATE traffic_pageviews SET duration_ms = GREATEST(COALESCE(duration_ms, 0), %s)
-               WHERE pv_id = %s AND ts > now() - interval '1 day'""",
-            (ms, pv_id),
-        )
+        row = conn.execute(
+            """UPDATE traffic_pageviews
+               SET duration_ms = GREATEST(COALESCE(duration_ms, 0), %s),
+                   scroll_pct = GREATEST(scroll_pct, %s::int)  -- GREATEST skips NULL: no scroll data stays NULL
+               WHERE pv_id = %s AND ts > now() - interval '1 day'
+               RETURNING site, path""",
+            (ms, scroll_pct, pv_id),
+        ).fetchone()
+        if row and sections:
+            with conn.cursor() as cur:
+                cur.executemany(
+                    """INSERT INTO traffic_sections (pv_id, section, site, path, ms)
+                       VALUES (%s, %s, %s, %s, %s)
+                       ON CONFLICT (pv_id, section) DO UPDATE
+                       SET ms = GREATEST(traffic_sections.ms, EXCLUDED.ms)""",
+                    [(pv_id, k, row[0], row[1], v) for k, v in sections.items()],
+                )
 
 
 def record_event(row: Dict[str, Any]) -> None:
     with pool().connection() as conn:
         conn.execute(
-            """INSERT INTO traffic_events (site, name, path, visitor, pv_id)
-               VALUES (%(site)s, %(name)s, %(path)s, %(visitor)s, %(pv_id)s)""",
+            """INSERT INTO traffic_events (site, name, path, visitor, pv_id, label, section, target, value)
+               VALUES (%(site)s, %(name)s, %(path)s, %(visitor)s, %(pv_id)s,
+                       %(label)s, %(section)s, %(target)s, %(value)s)""",
             row,
         )
 
@@ -324,6 +354,56 @@ def summary(start: date, end: date, recent_limit: int = 50) -> Dict[str, Any]:
         snap["completion_rate"] = _num(100.0 * snap["submits"] / snap["starts"]) if snap["starts"] else None
         out["snapshot"] = snap
 
+        # What people clicked (links and buttons), most clicked first
+        out["clicks"] = _rows(conn, """
+            SELECT site, path, COALESCE(section, '') AS section, label, COALESCE(target, '') AS target,
+                   count(*) AS clicks, count(DISTINCT visitor) AS visitors
+            FROM traffic_events WHERE name = 'click' AND ts >= %(t0)s AND ts < %(t1)s
+            GROUP BY 1, 2, 3, 4, 5 ORDER BY clicks DESC, visitors DESC LIMIT 40""", p)
+
+        # How far down each page people scrolled
+        scroll = _rows(conn, """
+            SELECT site, path, count(*) AS views,
+                   count(*) FILTER (WHERE scroll_pct >= 25) AS reached_25,
+                   count(*) FILTER (WHERE scroll_pct >= 50) AS reached_50,
+                   count(*) FILTER (WHERE scroll_pct >= 75) AS reached_75,
+                   count(*) FILTER (WHERE scroll_pct >= 95) AS reached_end
+            FROM traffic_pageviews
+            WHERE ts >= %(t0)s AND ts < %(t1)s AND scroll_pct IS NOT NULL
+            GROUP BY 1, 2 ORDER BY views DESC LIMIT 20""", p)
+        out["scroll"] = scroll
+
+        # Attention: how long each part of a page was on screen
+        out["sections"] = _rows(conn, """
+            WITH views AS (
+                SELECT site, path, count(*) AS page_views FROM traffic_pageviews
+                WHERE ts >= %(t0)s AND ts < %(t1)s GROUP BY 1, 2
+            )
+            SELECT s.site, s.path, s.section, count(*) AS seen, v.page_views,
+                   round(avg(s.ms) / 1000.0, 1) AS avg_sec, round(sum(s.ms) / 1000.0) AS total_sec
+            FROM traffic_sections s JOIN views v USING (site, path)
+            WHERE s.ts >= %(t0)s AND s.ts < %(t1)s AND s.ms >= 1000
+            GROUP BY s.site, s.path, s.section, v.page_views
+            ORDER BY s.site, s.path, total_sec DESC""", p)
+        for r in out["sections"]:
+            r["avg_sec"] = _num(r["avg_sec"])
+            r["total_sec"] = _num(r["total_sec"], 0)
+
+        # Drop-off: furthest Workflow Snapshot screen each visitor reached (1-5 sections, 6 review)
+        steps = _rows(conn, """
+            SELECT value AS step, count(DISTINCT visitor) AS visitors
+            FROM traffic_events WHERE name = 'snapshot_step' AND ts >= %(t0)s AND ts < %(t1)s
+            GROUP BY 1 ORDER BY 1""", p)
+        out["snapshot_steps"] = steps
+        f = _rows(conn, """
+            SELECT
+              count(DISTINCT visitor) FILTER (WHERE name = 'contact_start') AS contact_starts,
+              count(*) FILTER (WHERE name = 'contact_submit') AS contact_sends,
+              count(DISTINCT visitor) FILTER (WHERE name = 'chat_open') AS chat_visitors,
+              count(*) FILTER (WHERE name = 'chat_message') AS chat_messages
+            FROM traffic_events WHERE ts >= %(t0)s AND ts < %(t1)s""", p)[0]
+        out["forms"] = f
+
         recent = _rows(conn, SESSIONS_CTE + """
             SELECT started, views, dur_ms, entry_site, entry_path, source, device, browser, tz,
                    (SELECT array_agg(n.site || n.path ORDER BY n.ts) FROM numbered n WHERE n.sid = sessions.sid) AS pages
@@ -342,15 +422,18 @@ def raw(start: date, end: date, limit: int = 20000) -> Dict[str, Any]:
     with pool().connection() as conn:
         pvs = _rows(conn, """
             SELECT ts, site, path, visitor, referrer, source, utm_medium, utm_campaign, device,
-                   browser, os, tz, lang, screen_w, duration_ms
+                   browser, os, tz, lang, screen_w, duration_ms, scroll_pct
             FROM traffic_pageviews WHERE ts >= %(t0)s AND ts < %(t1)s ORDER BY ts LIMIT %(lim)s""", p)
         evs = _rows(conn, """
-            SELECT ts, site, name, path, visitor FROM traffic_events
+            SELECT ts, site, name, path, visitor, label, section, target, value FROM traffic_events
             WHERE ts >= %(t0)s AND ts < %(t1)s ORDER BY ts LIMIT %(lim)s""", p)
-    for r in pvs + evs:
+        secs = _rows(conn, """
+            SELECT ts, site, path, section, ms FROM traffic_sections
+            WHERE ts >= %(t0)s AND ts < %(t1)s ORDER BY ts LIMIT %(lim)s""", p)
+    for r in pvs + evs + secs:
         r["ts"] = r["ts"].astimezone(REPORT_TZ).isoformat(timespec="seconds")
     return {"range": {"start": start.isoformat(), "end": end.isoformat(), "tz": str(REPORT_TZ)},
-            "pageviews": pvs, "events": evs}
+            "pageviews": pvs, "events": evs, "sections": secs}
 
 
 def claim_report(day: date) -> bool:
