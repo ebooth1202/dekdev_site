@@ -40,14 +40,14 @@ const Contact = () => {
   // /contact?interest=snapshot or ?interest=talk (from the Services page) preset the form.
   const [formData, setFormData] = useState(() => {
     const preset = new URLSearchParams(search).get('interest');
-    if (preset === 'snapshot') return { ...EMPTY_FORM, interest: SNAPSHOT, subject: 'Free workflow snapshot request' };
+    if (preset === 'snapshot') return { ...EMPTY_FORM, interest: SNAPSHOT };
     if (preset === 'talk') return { ...EMPTY_FORM, interest: TALK, subject: 'Call request (talk it through)' };
     return EMPTY_FORM;
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null); // { type: 'success' | 'error', message }
-  // After a general message, offer the snapshot: { name, email, state: 'open' | 'sending' | 'sent' | 'error' }
-  const [offer, setOffer] = useState(null);
+  // After a general message, offer the snapshot.
+  const [offer, setOffer] = useState(false);
 
   const isSnapshot = formData.interest === SNAPSHOT;
   const isTalk = formData.interest === TALK;
@@ -83,7 +83,7 @@ const Contact = () => {
       }
 
       if (response.ok) {
-        setOffer(isSnapshot || isTalk ? null : { name: formData.name, email: formData.email, state: 'open' });
+        setOffer(!isSnapshot && !isTalk);
         setFormData(EMPTY_FORM);
         setStatus({
           type: 'success',
@@ -104,28 +104,6 @@ const Contact = () => {
       });
     } finally {
       setIsSubmitting(false);
-    }
-  };
-
-  // One tap after a general message: tell Ethan to send this person the snapshot link.
-  const requestSnapshot = async () => {
-    if (!offer || offer.state === 'sending') return;
-    setOffer({ ...offer, state: 'sending' });
-    try {
-      const response = await fetch(API_ENDPOINTS.contact, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: offer.name,
-          email: offer.email,
-          interest: SNAPSHOT,
-          subject: 'Free workflow snapshot request (after their message)',
-          message: 'Following up on my message just now: yes, please send me the Workflow Snapshot too.'
-        })
-      });
-      setOffer({ ...offer, state: response.ok ? 'sent' : 'error' });
-    } catch (error) {
-      setOffer({ ...offer, state: 'error' });
     }
   };
 
@@ -193,16 +171,21 @@ const Contact = () => {
 
         <form className="contact-form" onSubmit={handleSubmit}>
           <h2>
-            {isSnapshot ? 'Request your free workflow snapshot' : isTalk ? 'Request a call' : 'Send a message'}
+            {isTalk ? 'Request a call' : 'Send a message'}
           </h2>
 
           {isSnapshot && (
-            <p className="snapshot-note">
-              I'll email you a link to the snapshot questionnaire within 1–2 business days. Once you
-              send it back, we'll go over it together on a free 30-minute call. To help me tailor
-              it, tell me what your business does, about how many people work in it, and which task
-              takes up the most time.
-            </p>
+            <div className="snapshot-note">
+              <p>
+                The free Workflow Snapshot is an online questionnaire you can start right now: about
+                10 minutes, mostly taps. Once you send it, we'll go over it together on a free
+                30-minute call.
+              </p>
+              <a href={SITE.snapshotUrl} className="btn btn-primary">
+                Start your free snapshot
+              </a>
+              <p className="snapshot-note-alt">Or send me a message below instead.</p>
+            </div>
           )}
 
           {isTalk && (
@@ -316,41 +299,25 @@ const Contact = () => {
 
           {offer && (
             <div className="snapshot-offer" role="region" aria-label="Free workflow snapshot">
-              {offer.state === 'sent' ? (
-                <p>Done. I'll send you the snapshot link along with my reply.</p>
-              ) : (
-                <>
-                  <h3>Want to give me a head start?</h3>
-                  <p>
-                    The free Workflow Snapshot takes about 10 minutes, mostly taps. It shows me how
-                    your business runs today, so our first call can start with specifics instead of
-                    "so, tell me about your business."
-                  </p>
-                  {offer.state === 'error' && (
-                    <p className="snapshot-offer-error">
-                      That didn't go through. Try again, or just mention it when I reply.
-                    </p>
-                  )}
-                  <div className="snapshot-offer-actions">
-                    <button
-                      type="button"
-                      className="btn btn-primary"
-                      onClick={requestSnapshot}
-                      disabled={offer.state === 'sending'}
-                    >
-                      {offer.state === 'sending' ? 'Sending…' : 'Yes, send me the snapshot'}
-                    </button>
-                    <button type="button" className="snapshot-offer-dismiss" onClick={() => setOffer(null)}>
-                      No thanks
-                    </button>
-                  </div>
-                </>
-              )}
+              <h3>Want to give me a head start?</h3>
+              <p>
+                The free Workflow Snapshot takes about 10 minutes, mostly taps. It shows me how your
+                business runs today, so our first call can start with specifics instead of "so, tell
+                me about your business."
+              </p>
+              <div className="snapshot-offer-actions">
+                <a href={SITE.snapshotUrl} className="btn btn-primary">
+                  Start the snapshot
+                </a>
+                <button type="button" className="snapshot-offer-dismiss" onClick={() => setOffer(false)}>
+                  No thanks
+                </button>
+              </div>
             </div>
           )}
 
           <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-            {isSubmitting ? 'Sending…' : isSnapshot ? 'Request snapshot' : isTalk ? 'Request a call' : 'Send message'}
+            {isSubmitting ? 'Sending…' : isTalk ? 'Request a call' : 'Send message'}
           </button>
         </form>
       </div>

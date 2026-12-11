@@ -9,7 +9,10 @@ export const SITE = {
   linkedinLabel: 'linkedin.com/in/ethan-booth-7bb00499',
   github: 'https://github.com/ebooth1202',
   githubLabel: 'github.com/ebooth1202',
-  location: 'Charlotte, NC'
+  location: 'Charlotte, NC',
+  // The Workflow Snapshot questionnaire (its own Netlify site). Opens in the same tab and has a
+  // clear "Back to On Dek Solutions" link; answers autosave, so leaving mid-way loses nothing.
+  snapshotUrl: 'https://start.ondeksolutions.org/snapshot-5c5411edb4/'
 };
 
 export const NAV_ITEMS = [

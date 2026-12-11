@@ -220,10 +220,6 @@
   margin-bottom: 0;
 }
 
-.snapshot-offer-error {
-  color: var(--error-text);
-  font-weight: 600;
-}
 
 .snapshot-offer-actions {
   display: flex;
@@ -241,4 +237,17 @@
   border: 0;
   text-decoration: underline;
   cursor: pointer;
+}
+
+.snapshot-note p {
+  margin: 0 0 12px;
+}
+
+.snapshot-note .btn {
+  margin-bottom: 10px;
+}
+
+.snapshot-note p.snapshot-note-alt {
+  margin: 0;
+  font-size: 0.9rem;
 }

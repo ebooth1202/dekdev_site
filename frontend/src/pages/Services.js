@@ -2,7 +2,7 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Icon from '../components/common/Icon';
-import { SERVICES } from '../config/site';
+import { SERVICES, SITE } from '../config/site';
 import './Services.css';
 
 const AUDIENCES = [
@@ -178,18 +178,18 @@ const Services = () => {
               <p className="snapshot-label">Start here</p>
               <h3>Free workflow snapshot</h3>
               <p>
-                Request a short questionnaire about how your work gets done today. Once you send it
-                back, we go over it together on a free 30-minute call, so you can see where AI could
-                help before you spend anything.
+                A short online questionnaire about how your work gets done today: about 10 minutes,
+                mostly taps. Once you send it, we go over it together on a free 30-minute call, so
+                you can see where AI could help before you spend anything.
               </p>
               <p className="snapshot-alt">
                 Most questions are optional. Prefer to talk instead?{' '}
                 <Link to="/contact?interest=talk">Request a call</Link>
               </p>
             </div>
-            <Link to="/contact?interest=snapshot" className="btn btn-primary">
-              Request your free snapshot
-            </Link>
+            <a href={SITE.snapshotUrl} className="btn btn-primary">
+              Start your free snapshot
+            </a>
           </div>
 
           <ul className="packages-grid">
@@ -249,12 +249,12 @@ const Services = () => {
           <div className="cta-panel">
             <h2>Not sure where AI fits yet? That's what the snapshot is for.</h2>
             <p>
-              Request your free workflow snapshot. Once you send it back, we'll go over it together
+              Start your free workflow snapshot. Once you send it, we'll go over it together
               on a free 30-minute call and find the best place to start.
             </p>
-            <Link to="/contact?interest=snapshot" className="btn btn-primary">
-              Request your free snapshot
-            </Link>
+            <a href={SITE.snapshotUrl} className="btn btn-primary">
+              Start your free snapshot
+            </a>
           </div>
         </div>
       </section>

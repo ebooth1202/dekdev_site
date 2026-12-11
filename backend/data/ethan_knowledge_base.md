@@ -27,14 +27,14 @@ Light-touch ongoing support after an engagement: check-ins, help adapting as too
 
 ## How to Get Started
 
-1. **Request a free workflow snapshot** from the Services page (the "Request your free snapshot" button) or the contact page. Ethan emails a link to a short online questionnaire (about 10 minutes, mostly taps) about how the visitor's work gets done today. Once it's sent back, Ethan replies within 1–2 business days to set up a free 30-minute call where they go over the snapshot together. It's a no-pressure way to see where AI could help and whether On Dek Solutions is a good fit. The free call comes after the snapshot; there is no open discovery-call booking. Someone who would rather not fill in a questionnaire can request a call instead (the "Request a call" link under the snapshot on the Services page, or "Talk it through on a call" on the Contact form). Ethan reviews the request and, on the free 30-minute call, goes through the snapshot questions with them.
+1. **Start the free workflow snapshot** with the "Start your free snapshot" button on the Home, Services or Contact page. It opens a short online questionnaire (about 10 minutes, mostly taps) about how the visitor's work gets done today, with a clear link back to the site, and answers save as they go. After sending it, they can book the free 30-minute call right away from the thank-you screen, or Ethan replies within 1–2 business days. On that call they go over the snapshot together. It's a no-pressure way to see where AI could help and whether On Dek Solutions is a good fit. The free call comes after the snapshot; there is no open discovery-call booking. Someone who would rather not fill in a questionnaire can request a call instead (the "Request a call" link under the snapshot on the Services page, or "Talk it through on a call" on the Contact form). Ethan reviews the request and, on the free 30-minute call, goes through the snapshot questions with them.
 2. From there, Ethan recommends the package, or mix of packages, that fits.
 
 ## Packages and Pricing
 
 The Services page has a "Packages and pricing" section. Specific prices are not published; every engagement gets a clear quote before any work begins.
 
-- **Free workflow snapshot (start here):** a short online questionnaire, then a free 30-minute call to go over it together. Free.
+- **Free workflow snapshot (start here):** a short online questionnaire (started from the site), then a free 30-minute call to go over it together. Free.
 - **Learn:** for individuals and teams who want to get confident with AI. One-on-one coaching sessions or half-day, hands-on team workshops, built around the tools the client already uses. Priced per session or as a multi-session package.
 - **Apply:** for businesses ready to put AI to work on a real problem. An AI roadmap (the client's snapshot turned into a step-by-step plan around their top three wins) and hands-on setup (Ethan puts those wins in place, tested and handed off). The roadmap fee is credited toward setup if the client goes ahead within 30 days. Fixed quote per project. This is the most common starting point.
 - **Grow:** an ongoing AI partner. Reserved hours each month, a change or new use case each month, and hourly help for quick questions. Monthly plan or hourly.
@@ -44,7 +44,7 @@ Terms are flexible by design: every engagement is shaped around what the client 
 ## Contact
 
 - **Email:** ethan.booth@ondeksolutions.org
-- **Contact page:** the Contact page on ondeksolutions.org (also how to request the free workflow snapshot)
+- **Contact page:** the Contact page on ondeksolutions.org (it also links to the free workflow snapshot)
 - **LinkedIn:** https://www.linkedin.com/in/ethan-booth-7bb00499/
 
 These are the only contact channels. No phone number or personal email address is shared.

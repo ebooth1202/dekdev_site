@@ -1,6 +1,7 @@
 // src/components/home/HeroSection.js
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { SITE } from '../../config/site';
 import './HeroSection.css';
 
 const STATS = [
@@ -26,9 +27,9 @@ const HeroSection = () => {
               saves time, and put it to work — without the enterprise price tag or the jargon.
             </p>
             <div className="hero-buttons">
-              <Link to="/contact?interest=snapshot" className="btn btn-primary">
+              <a href={SITE.snapshotUrl} className="btn btn-primary">
                 Start with a free snapshot
-              </Link>
+              </a>
               <Link to="/services" className="btn btn-secondary">
                 How I can help
               </Link>
