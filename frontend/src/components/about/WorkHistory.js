@@ -5,9 +5,9 @@ import './WorkHistory.css';
 
 const workExperience = [
   {
-    id: 'centric',
+    id: 'consulting-firm',
     title: 'Senior AI Designer',
-    company: 'Centric Consulting',
+    company: 'National technology consulting firm',
     period: 'Sept 2025 – Present',
     type: 'ai',
     description: 'Design and deliver AI solutions for mid-size and enterprise organizations.',

@@ -3,7 +3,6 @@ import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Icon from '../components/common/Icon';
 import { SERVICES } from '../config/site';
-import Analytics from '../services/Analytics';
 import './Services.css';
 
 const AUDIENCES = [
@@ -34,10 +33,6 @@ const STEPS = [
 
 const Services = () => {
   const { hash } = useLocation();
-
-  useEffect(() => {
-    Analytics.trackPageView('/services');
-  }, []);
 
   // Scroll to a service when linked as /services#id.
   useEffect(() => {

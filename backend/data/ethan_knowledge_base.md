@@ -44,14 +44,14 @@ These are the only contact channels. No phone number or personal email address i
 
 ## Independence Statement
 
-On Dek Solutions is an independent business owned and operated by Ethan Booth. It is not affiliated with, endorsed by, or acting on behalf of Centric Consulting. Centric serves mid-size and enterprise organizations; On Dek Solutions focuses on individuals and small businesses. No Centric proprietary methods, materials, tools, or client information are used in On Dek Solutions work.
+On Dek Solutions is an independent business owned and operated by Ethan Booth. It is not affiliated with, endorsed by, or acting on behalf of his full-time employer, a national technology consulting firm that serves mid-size and enterprise organizations. On Dek Solutions focuses on individuals and small businesses, and no proprietary methods, materials, tools, or client information from that firm are used in On Dek Solutions work.
 
 ## About Ethan Booth
 
 Ethan is the founder of On Dek Solutions. He brings an unusual mix of backgrounds: emergency and critical-care medicine, operations leadership, and AI design. That mix shapes how he works: calm under pressure, focused on what actually matters, and good at explaining complex things in plain language.
 
 ### Current Role
-Since September 2025, Ethan has worked as a **Senior AI Designer at Centric Consulting**, a consulting firm serving mid-size and enterprise organizations. In that role he designs AI solutions. His Centric work and clients are confidential and separate from On Dek Solutions (see the Independence Statement).
+Since September 2025, Ethan has worked as a **Senior AI Designer at a national technology consulting firm** serving mid-size and enterprise organizations. In that role he designs AI solutions. The firm is intentionally not named on this site. That work and its clients are confidential and separate from On Dek Solutions (see the Independence Statement).
 
 ### Certifications
 - **Claude Certified Developer - Professional** (Anthropic)
@@ -60,7 +60,7 @@ Since September 2025, Ethan has worked as a **Senior AI Designer at Centric Cons
 
 ### Career History
 
-**Senior AI Designer - Centric Consulting** | September 2025 - Present
+**Senior AI Designer - National technology consulting firm (not named)** | September 2025 - Present
 - Designs AI solutions for mid-size and enterprise organizations.
 
 **Patient Logistics - Advocate Health** | 2025

@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import Analytics from '../services/Analytics';
+import React, { useState } from 'react';
 import Icon from '../components/common/Icon';
 import { SITE } from '../config/site';
 import './Contact.css';
@@ -35,10 +34,6 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null); // { type: 'success' | 'error', message }
 
-  useEffect(() => {
-    Analytics.trackPageView('/contact');
-  }, []);
-
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -54,12 +49,6 @@ const Contact = () => {
     setStatus(null);
 
     try {
-      Analytics.trackEvent('contact_form_submit_attempt', {
-        hasSubject: !!formData.subject,
-        interest: formData.interest || 'none',
-        messageLength: formData.message.length
-      });
-
       const response = await fetch(API_ENDPOINTS.contact, {
         method: 'POST',
         headers: {
@@ -77,9 +66,6 @@ const Contact = () => {
 
       if (response.ok) {
         setFormData(EMPTY_FORM);
-        Analytics.trackEvent('contact_form_submit_success', {
-          interest: formData.interest || 'none'
-        });
         setStatus({
           type: 'success',
           message:
@@ -87,19 +73,12 @@ const Contact = () => {
             "Thanks for reaching out! I'll reply within 1–2 business days."
         });
       } else {
-        Analytics.trackEvent('contact_form_submit_error', {
-          error: readError(result) || 'Unknown error',
-          statusCode: response.status
-        });
         setStatus({
           type: 'error',
           message: readError(result) || 'Something went wrong sending your message. Please try again.'
         });
       }
     } catch (error) {
-      Analytics.trackEvent('contact_form_submit_network_error', {
-        error: error.message
-      });
       setStatus({
         type: 'error',
         message: `Network error. Please check your connection and try again, or email me at ${SITE.email}.`

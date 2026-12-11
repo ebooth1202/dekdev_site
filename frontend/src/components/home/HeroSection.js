@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import './HeroSection.css';
 
 const STATS = [
-  { value: 'Sr. AI Designer', label: 'Centric Consulting' },
+  { value: 'Sr. AI Designer', label: 'National tech consulting firm' },
   { value: 'Claude Certified', label: 'Developer – Professional' },
   { value: '10+ yrs', label: 'Healthcare & operations' },
   { value: 'CSM', label: 'Certified Scrum Master' }
@@ -34,7 +34,7 @@ const HeroSection = () => {
               </Link>
             </div>
             <p className="hero-credibility">
-              Ethan Booth · Founder, On Dek Solutions · Sr. AI Designer at Centric Consulting
+              Ethan Booth · Founder, On Dek Solutions · Sr. AI Designer at a national tech consulting firm
             </p>
           </div>
 

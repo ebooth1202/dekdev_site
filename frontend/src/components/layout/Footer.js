@@ -55,7 +55,7 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <p>&copy; {currentYear} On Dek Solutions</p>
-          <p>Independent business; not affiliated with Centric Consulting.</p>
+          <p>Independently owned and operated; not affiliated with any other consulting firm.</p>
         </div>
       </div>
     </footer>

@@ -8,7 +8,6 @@ import Services from './pages/Services';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import ChatBot from './components/chat/ChatBot';
-import Analytics from './services/Analytics';
 import './styles/App.css';
 
 // Start each page at the top when the route changes.
@@ -21,11 +20,6 @@ const ScrollToTop = () => {
 };
 
 function App() {
-  React.useEffect(() => {
-    // Initialize analytics tracking
-    Analytics.trackPageView();
-  }, []);
-
   return (
     <Router>
       <ScrollToTop />

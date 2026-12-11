@@ -8,7 +8,7 @@ const FOCUS_AREAS = [
     icon: 'sparkle',
     title: 'AI & Technology',
     points: [
-      'Sr. AI Designer at Centric Consulting',
+      'Sr. AI Designer at a national tech consulting firm',
       'Claude Certified Developer – Professional',
       'Hands-on builder: Python, React & FastAPI'
     ]
@@ -40,8 +40,8 @@ const PersonalInfo = () => {
         <div className="personal-text">
           <h2 id="my-story-heading">My Story</h2>
           <p>
-            I'm Ethan Booth, founder of On Dek Solutions. By day I'm a Senior AI Designer at Centric
-            Consulting, designing AI solutions for larger organizations. On Dek Solutions is my
+            I'm Ethan Booth, founder of On Dek Solutions. By day I'm a Senior AI Designer at a national
+            technology consulting firm, designing AI solutions for larger organizations. On Dek Solutions is my
             independent practice, built for the individuals and small businesses that enterprise
             consulting usually doesn't reach.
           </p>
