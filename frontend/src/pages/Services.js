@@ -182,6 +182,10 @@ const Services = () => {
                 back, we go over it together on a free 30-minute call, so you can see where AI could
                 help before you spend anything.
               </p>
+              <p className="snapshot-alt">
+                Most questions are optional. Prefer to talk instead?{' '}
+                <Link to="/contact?interest=talk">Request a call</Link>
+              </p>
             </div>
             <Link to="/contact?interest=snapshot" className="btn btn-primary">
               Request your free snapshot

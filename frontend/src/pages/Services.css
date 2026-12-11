@@ -411,3 +411,14 @@
     padding: 24px;
   }
 }
+
+.snapshot-text p.snapshot-alt {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.snapshot-alt a {
+  font-weight: 600;
+  color: var(--accent);
+}

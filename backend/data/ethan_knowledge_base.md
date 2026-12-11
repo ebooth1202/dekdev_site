@@ -27,7 +27,7 @@ Light-touch ongoing support after an engagement: check-ins, help adapting as too
 
 ## How to Get Started
 
-1. **Request a free workflow snapshot** from the Services page (the "Request your free snapshot" button) or the contact page. Ethan emails a link to a short online questionnaire (about 10 minutes, mostly taps) about how the visitor's work gets done today. Once it's sent back, Ethan replies within 1–2 business days to set up a free 30-minute call where they go over the snapshot together. It's a no-pressure way to see where AI could help and whether On Dek Solutions is a good fit. The free call comes after the snapshot; there is no separate discovery call.
+1. **Request a free workflow snapshot** from the Services page (the "Request your free snapshot" button) or the contact page. Ethan emails a link to a short online questionnaire (about 10 minutes, mostly taps) about how the visitor's work gets done today. Once it's sent back, Ethan replies within 1–2 business days to set up a free 30-minute call where they go over the snapshot together. It's a no-pressure way to see where AI could help and whether On Dek Solutions is a good fit. The free call comes after the snapshot; there is no open discovery-call booking. Someone who would rather not fill in a questionnaire can request a call instead (the "Request a call" link under the snapshot on the Services page, or "Talk it through on a call" on the Contact form). Ethan reviews the request and, on the free 30-minute call, goes through the snapshot questions with them.
 2. From there, Ethan recommends the package, or mix of packages, that fits.
 
 ## Packages and Pricing

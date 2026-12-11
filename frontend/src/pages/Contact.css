@@ -196,3 +196,49 @@
   font-size: 0.95rem;
   line-height: 1.6;
 }
+
+/* After a general message: offer the free workflow snapshot */
+.snapshot-offer {
+  margin: 0 0 20px;
+  padding: 20px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.snapshot-offer h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.snapshot-offer p {
+  margin: 0 0 14px;
+  line-height: 1.6;
+}
+
+.snapshot-offer p:last-child {
+  margin-bottom: 0;
+}
+
+.snapshot-offer-error {
+  color: var(--error-text);
+  font-weight: 600;
+}
+
+.snapshot-offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.snapshot-offer-dismiss {
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
