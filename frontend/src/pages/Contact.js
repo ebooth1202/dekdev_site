@@ -167,9 +167,10 @@ const Contact = () => {
 
           {isSnapshot && (
             <p className="snapshot-note">
-              I'll email you the snapshot questionnaire within 1–2 business days, then we'll set up
-              a 30-minute intro call. To help me tailor it, tell me what your business does, about
-              how many people work in it, and which task takes up the most time.
+              I'll email you a link to the snapshot questionnaire within 1–2 business days. Once you
+              send it back, we'll go over it together on a free 30-minute call. To help me tailor
+              it, tell me what your business does, about how many people work in it, and which task
+              takes up the most time.
             </p>
           )}
 

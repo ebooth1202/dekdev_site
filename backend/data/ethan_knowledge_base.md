@@ -27,16 +27,16 @@ Light-touch ongoing support after an engagement: check-ins, help adapting as too
 
 ## How to Get Started
 
-1. **Request a free workflow snapshot** from the Services page (the "Request your free snapshot" button) or the contact page. Ethan emails a short questionnaire about how the visitor's work gets done today, then sets up a free 30-minute intro call. It's a no-pressure way to see where AI could help and whether On Dek Solutions is a good fit.
+1. **Request a free workflow snapshot** from the Services page (the "Request your free snapshot" button) or the contact page. Ethan emails a link to a short online questionnaire (about 10 minutes, mostly taps) about how the visitor's work gets done today. Once it's sent back, Ethan replies within 1–2 business days to set up a free 30-minute call where they go over the snapshot together. It's a no-pressure way to see where AI could help and whether On Dek Solutions is a good fit. The free call comes after the snapshot; there is no separate discovery call.
 2. From there, Ethan recommends the package, or mix of packages, that fits.
 
 ## Packages and Pricing
 
 The Services page has a "Packages and pricing" section. Specific prices are not published; every engagement gets a clear quote before any work begins.
 
-- **Free workflow snapshot (start here):** a short questionnaire plus a 30-minute intro call. Free.
+- **Free workflow snapshot (start here):** a short online questionnaire, then a free 30-minute call to go over it together. Free.
 - **Learn:** for individuals and teams who want to get confident with AI. One-on-one coaching sessions or half-day, hands-on team workshops, built around the tools the client already uses. Priced per session or as a multi-session package.
-- **Apply:** for businesses ready to put AI to work on a real problem. A snapshot review (a working session plus a written plan with the top three wins) and a quick-win setup (one workflow built, tested and handed off). The review fee is credited toward setup if the client goes ahead within 30 days. Fixed quote per project. This is the most common starting point.
+- **Apply:** for businesses ready to put AI to work on a real problem. An AI roadmap (the client's snapshot turned into a step-by-step plan around their top three wins) and hands-on setup (Ethan puts those wins in place, tested and handed off). The roadmap fee is credited toward setup if the client goes ahead within 30 days. Fixed quote per project. This is the most common starting point.
 - **Grow:** an ongoing AI partner. Reserved hours each month, a change or new use case each month, and hourly help for quick questions. Monthly plan or hourly.
 
 Terms are flexible by design: every engagement is shaped around what the client needs, not a fixed contract. A monthly plan exists to reserve Ethan's time so help is available when needed, not to lock anyone in, and it can grow, shrink or pause as the business changes. Ethan starts with the AI tools a client already pays for (for example, AI features included in Microsoft 365 or Google Workspace plans) before suggesting anything new. Projects are typically a deposit up front with the balance on delivery.
@@ -44,7 +44,7 @@ Terms are flexible by design: every engagement is shaped around what the client 
 ## Contact
 
 - **Email:** ethan.booth@ondeksolutions.org
-- **Contact page:** the Contact page on ondeksolutions.org (also how to book the free intro call)
+- **Contact page:** the Contact page on ondeksolutions.org (also how to request the free workflow snapshot)
 - **LinkedIn:** https://www.linkedin.com/in/ethan-booth-7bb00499/
 
 These are the only contact channels. No phone number or personal email address is shared.

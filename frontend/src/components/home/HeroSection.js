@@ -26,8 +26,8 @@ const HeroSection = () => {
               saves time, and put it to work — without the enterprise price tag or the jargon.
             </p>
             <div className="hero-buttons">
-              <Link to="/contact" className="btn btn-primary">
-                Book a free intro call
+              <Link to="/contact?interest=snapshot" className="btn btn-primary">
+                Start with a free snapshot
               </Link>
               <Link to="/services" className="btn btn-secondary">
                 How I can help

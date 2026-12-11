@@ -14,12 +14,12 @@ const AUDIENCES = [
 
 const STEPS = [
   {
-    title: 'Free 30-minute intro call',
-    text: 'Tell me about your work and what you want from AI. No pitch, no pressure.'
+    title: 'Free workflow snapshot',
+    text: 'A short questionnaire about how your work gets done, then a free 30-minute call to go over it together. No pitch, no pressure.'
   },
   {
-    title: 'Assess',
-    text: 'We look at how things run today and agree on the one or two places to start.'
+    title: 'Roadmap',
+    text: 'I turn your snapshot into a plan built around your top three wins, so we agree on where to start.'
   },
   {
     title: 'Build & teach',
@@ -52,9 +52,9 @@ const PACKAGES = [
     name: 'Apply',
     tagline: 'Put AI to work on a real problem in your business.',
     includes: [
-      'Snapshot review: a working session and a written plan with your top three wins',
-      'Quick-win setup: one workflow built, tested and handed off',
-      'Your review fee is credited toward setup if you go ahead within 30 days'
+      'AI roadmap: your snapshot turned into a step-by-step plan around your top three wins',
+      'Hands-on setup: I put those wins in place, tested and handed off',
+      'Your roadmap fee is credited toward setup if you go ahead within 30 days'
     ],
     pricing: 'Fixed quote per project',
     featured: 'Most common starting point'
@@ -178,8 +178,9 @@ const Services = () => {
               <p className="snapshot-label">Start here</p>
               <h3>Free workflow snapshot</h3>
               <p>
-                Request a short questionnaire about how your work gets done today, followed by a
-                30-minute intro call. We'll see where AI could help before you spend anything.
+                Request a short questionnaire about how your work gets done today. Once you send it
+                back, we go over it together on a free 30-minute call, so you can see where AI could
+                help before you spend anything.
               </p>
             </div>
             <Link to="/contact?interest=snapshot" className="btn btn-primary">
@@ -242,10 +243,13 @@ const Services = () => {
       <section className="section">
         <div className="container">
           <div className="cta-panel">
-            <h2>Not sure where AI fits yet? That's what the first call is for.</h2>
-            <p>Book a free 30-minute intro call and we'll figure out the best place to start.</p>
-            <Link to="/contact" className="btn btn-primary">
-              Book a free intro call
+            <h2>Not sure where AI fits yet? That's what the snapshot is for.</h2>
+            <p>
+              Request your free workflow snapshot. Once you send it back, we'll go over it together
+              on a free 30-minute call and find the best place to start.
+            </p>
+            <Link to="/contact?interest=snapshot" className="btn btn-primary">
+              Request your free snapshot
             </Link>
           </div>
         </div>
