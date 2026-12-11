@@ -5,17 +5,17 @@
   top: 0;
   left: 0;
   right: 0;
-  background-color: #fdfdfd; /* Off-white */
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-color);
+  background-color: var(--header-bg);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid transparent;
   z-index: 1000;
   transition: var(--transition);
 }
 
-@media (prefers-color-scheme: dark) {
-  .header {
-  background: linear-gradient(135deg, #fafafa 0%, var(--primary-color) 100%);
-}
+.header.scrolled {
+  border-bottom-color: var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .header-container {
@@ -25,131 +25,122 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 80px;
+  height: var(--header-height);
+  gap: 16px;
 }
 
-/* Logo */
+/* Logo: light/dark files are swapped by theme, no JS needed */
 .logo {
   display: flex;
   align-items: center;
   text-decoration: none;
-  transition: var(--transition);
+  flex-shrink: 0;
 }
 
 .logo:hover {
   text-decoration: none;
-  transform: scale(1.05);
 }
 
 .logo-image {
-  height: 45px;
+  height: 44px;
   width: auto;
-  max-width: 180px;
-  object-fit: contain;
-  transition: var(--transition);
+  display: block;
 }
 
-.logo:hover .logo-image {
-  filter: brightness(1.1);
+.logo-image--dark {
+  display: none;
 }
 
-/* Keep this for fallback text logo if needed */
-.logo-text {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--primary-color);
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+[data-theme='dark'] .logo-image--light {
+  display: none;
+}
+
+[data-theme='dark'] .logo-image--dark {
+  display: block;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 /* Navigation */
-.nav {
-  display: flex;
-  align-items: center;
-}
-
 .nav-list {
   display: flex;
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 32px;
-}
-
-.nav-item {
-  position: relative;
+  gap: 4px;
 }
 
 .nav-link {
   display: block;
-  padding: 8px 16px;
-  color: var(--text-secondary);
+  padding: 8px 14px;
+  color: var(--text-muted);
   text-decoration: none;
-  font-weight: 500;
-  border-radius: var(--border-radius);
+  font-weight: 600;
+  border-radius: var(--radius);
   transition: var(--transition);
-  position: relative;
 }
 
 .nav-link:hover {
-  color: var(--primary-color);
-  background-color: var(--bg-secondary);
+  color: var(--accent);
+  background-color: var(--accent-soft);
   text-decoration: none;
 }
 
 .nav-link.active {
-  color: var(--primary-color);
-  background-color: rgba(59, 130, 246, 0.1);
-}
-
-.nav-link.active::after {
-  content: '';
-  position: absolute;
-  bottom: -20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 4px;
-  background-color: var(--primary-color);
-  border-radius: 50%;
+  color: var(--accent);
+  background-color: var(--accent-soft);
 }
 
 /* Mobile menu toggle */
 .menu-toggle {
   display: none;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 8px;
-  gap: 4px;
-  transition: var(--transition);
+  gap: 5px;
+  border-radius: var(--radius);
 }
 
 .menu-toggle span {
-  width: 24px;
+  width: 22px;
   height: 2px;
-  background-color: var(--text-primary);
+  background-color: var(--heading);
   transition: var(--transition);
   border-radius: 1px;
 }
 
-.menu-toggle:hover span {
-  background-color: var(--primary-color);
+.menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
 }
 
-/* Mobile navigation */
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 @media (max-width: 768px) {
   .header-container {
-    height: 70px;
     padding: 0 16px;
   }
 
   .logo-image {
-    height: 35px;
-    max-width: 150px;
+    height: 36px;
+  }
+
+  .header-actions {
+    gap: 4px;
   }
 
   .menu-toggle {
@@ -161,13 +152,13 @@
     top: 100%;
     left: 0;
     right: 0;
-    background-color: rgba(248, 250, 252, 0.98); /* Match lighter header */
-    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
-    transform: translateY(-100%);
+    transform: translateY(-8px);
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease-in-out;
+    transition: all 0.2s ease-in-out;
   }
 
   .nav-open {
@@ -179,67 +170,17 @@
   .nav-list {
     flex-direction: column;
     gap: 0;
-    padding: 20px 24px;
+    padding: 8px 16px 16px;
   }
 
   .nav-link {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border-light);
-    border-radius: 0;
-  }
-
-  .nav-link:last-child {
-    border-bottom: none;
-  }
-
-  .nav-link.active::after {
-    display: none;
-  }
-
-  /* Animated hamburger */
-  .nav-open .menu-toggle span:nth-child(1) {
-    transform: rotate(45deg) translate(6px, 6px);
-  }
-
-  .nav-open .menu-toggle span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .nav-open .menu-toggle span:nth-child(3) {
-    transform: rotate(-45deg) translate(6px, -6px);
+    padding: 14px 12px;
+    border-radius: var(--radius);
   }
 }
 
-/* Header scroll effect */
-.header.scrolled {
-  background-color: rgba(248, 250, 252, 0.98); /* Lighter scrolled state */
-  box-shadow: var(--shadow-md);
-}
-
-@media (prefers-color-scheme: dark) {
-  .header.scrolled {
-    background-color: rgba(30, 41, 59, 0.98); /* Lighter dark mode scrolled */
-  }
-}
-
-/* Animation for nav items */
-.nav-item {
-  animation: slideInDown 0.3s ease-out;
-  animation-fill-mode: both;
-}
-
-.nav-item:nth-child(1) { animation-delay: 0.1s; }
-.nav-item:nth-child(2) { animation-delay: 0.2s; }
-.nav-item:nth-child(3) { animation-delay: 0.3s; }
-.nav-item:nth-child(4) { animation-delay: 0.4s; }
-
-@keyframes slideInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (max-width: 360px) {
+  .logo-image {
+    height: 30px;
   }
 }

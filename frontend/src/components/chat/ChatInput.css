@@ -1,7 +1,7 @@
 .chat-input-container {
   padding: 16px 20px;
-  background-color: var(--bg-primary);
-  border-top: 1px solid var(--border-color);
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
 }
 
 .suggested-questions {
@@ -10,7 +10,7 @@
 
 .suggestions-title {
   font-size: 0.75rem;
-  color: var(--text-light);
+  color: var(--text-subtle);
   margin-bottom: 8px;
 }
 
@@ -22,20 +22,21 @@
 
 .suggestion-btn {
   background: none;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border);
   padding: 8px 12px;
   border-radius: 12px;
   cursor: pointer;
-  font-size: 0.75rem;
-  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-family: inherit;
+  color: var(--text-muted);
   text-align: left;
   transition: var(--transition);
 }
 
 .suggestion-btn:hover {
-  background-color: var(--bg-secondary);
-  border-color: var(--primary-color);
-  color: var(--primary-color);
+  background-color: var(--bg-alt);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .chat-form {
@@ -46,7 +47,8 @@
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 8px;
 }
@@ -60,7 +62,7 @@
   font-family: inherit;
   font-size: 14px;
   line-height: 1.4;
-  color: var(--text-primary);
+  color: var(--text);
 }
 
 .message-input:focus {
@@ -71,9 +73,9 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: var(--primary-color);
+  background-color: var(--btn-primary-bg);
   border: none;
-  color: white;
+  color: var(--btn-primary-text);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -83,11 +85,11 @@
 }
 
 .send-button:hover {
-  background-color: var(--primary-dark);
+  background-color: var(--btn-primary-bg-hover);
 }
 
 .send-button:disabled {
-  background-color: var(--border-color);
+  background-color: var(--border-strong);
   cursor: not-allowed;
 }
 
