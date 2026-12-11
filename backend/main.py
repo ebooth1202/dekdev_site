@@ -53,17 +53,26 @@ async def canonical_host_redirect(request: Request, call_next):
 app.include_router(contact_router, prefix="/api", tags=["contact"])
 app.include_router(chat_router, prefix="/api", tags=["chat"])
 
+
+# Registered before the catch-all route below, or that route would swallow it
+@app.get("/health")
+async def health_check():
+    return {"status": "healthy", "message": "API is operational"}
+
+
 # Serve React static files (in production)
 if os.path.exists("build"):
     app.mount("/static", StaticFiles(directory="build/static"), name="static")
 
+    BUILD_DIR = Path("build").resolve()
+    # Browsers must re-check index.html on every visit so a new deploy shows up
+    # right away; /static assets have hashed names and can be cached normally.
+    NO_CACHE = {"Cache-Control": "no-cache"}
 
     @app.get("/")
     async def serve_react_app():
-        return FileResponse("build/index.html")
+        return FileResponse(BUILD_DIR / "index.html", headers=NO_CACHE)
 
-
-    BUILD_DIR = Path("build").resolve()
 
     # Catch all routes: serve real files from the build root (logo, favicon,
     # photo, manifest, og-image...), otherwise the React app for client-side routing
@@ -75,16 +84,11 @@ if os.path.exists("build"):
         candidate = (BUILD_DIR / path).resolve()
         if candidate.is_file() and BUILD_DIR in candidate.parents:
             return FileResponse(candidate)
-        return FileResponse(BUILD_DIR / "index.html")
+        return FileResponse(BUILD_DIR / "index.html", headers=NO_CACHE)
 else:
     @app.get("/")
     async def root():
         return {"message": "On Dek Solutions API is running"}
-
-
-@app.get("/health")
-async def health_check():
-    return {"status": "healthy", "message": "API is operational"}
 
 
 # Global exception handler
