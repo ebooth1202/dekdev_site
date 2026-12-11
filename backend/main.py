@@ -1,6 +1,6 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pathlib import Path
@@ -15,8 +15,8 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="DekDev Portfolio API",
-    description="Backend API for the DekDev portfolio website",
+    title="On Dek Solutions API",
+    description="Backend API for the On Dek Solutions website",
     version="1.0.0"
 )
 
@@ -28,6 +28,26 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["*"],
 )
+
+# Canonical host redirect. Off by default: it only runs when the CANONICAL_HOST
+# env var is set (e.g. "www.ondeksolutions.org"). Any request whose Host header
+# differs gets a 301 to the same path and query on the canonical host.
+# /health is exempt so platform health checks keep working.
+# Added after CORS so it is the outermost middleware.
+@app.middleware("http")
+async def canonical_host_redirect(request: Request, call_next):
+    canonical_host = os.environ.get("CANONICAL_HOST", "").strip().lower()
+    if canonical_host and request.url.path != "/health":
+        host = request.headers.get("host", "").strip().lower()
+        if host != canonical_host:
+            # Heroku terminates TLS at the router and sets X-Forwarded-Proto
+            scheme = request.headers.get("x-forwarded-proto", request.url.scheme)
+            target = f"{scheme}://{canonical_host}{request.url.path}"
+            if request.url.query:
+                target += f"?{request.url.query}"
+            return RedirectResponse(url=target, status_code=301)
+    return await call_next(request)
+
 
 # Include API routers
 app.include_router(contact_router, prefix="/api", tags=["contact"])
@@ -53,7 +73,7 @@ if os.path.exists("build"):
 else:
     @app.get("/")
     async def root():
-        return {"message": "DekDev Portfolio API is running"}
+        return {"message": "On Dek Solutions API is running"}
 
 
 @app.get("/health")

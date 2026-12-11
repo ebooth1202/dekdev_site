@@ -110,9 +110,6 @@ docker-compose.prod.yml
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# pyenv
-.python-version
-
 # Celery
 celerybeat-schedule
 

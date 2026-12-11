@@ -28,7 +28,9 @@ class Settings(BaseSettings):
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "https://dekdevs.com",
-        "https://www.dekdevs.com"
+        "https://www.dekdevs.com",
+        "https://ondeksolutions.org",
+        "https://www.ondeksolutions.org"
     ]
 
     # Rate limiting (requests per minute)

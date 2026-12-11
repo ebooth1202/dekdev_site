@@ -9,7 +9,8 @@ class AnalyticsService {
     this.currentPage = null;
     this.pageStartTime = null;
     this.isInitialized = false;
-    this.apiBaseUrl = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+    // Relative by default (same-origin in production; CRA proxy in development)
+    this.apiBaseUrl = (process.env.REACT_APP_API_URL || '').replace(/\/+$/, '');
   }
 
   // Generate unique session ID

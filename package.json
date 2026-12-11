@@ -5,6 +5,6 @@
     "heroku-postbuild": "cd frontend && npm install && npm run build && cd .. && cp -r frontend/build backend/"
   },
   "engines": {
-    "node": "18.x"
+    "node": "22.x"
   }
 }

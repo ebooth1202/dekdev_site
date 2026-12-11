@@ -1,162 +1,93 @@
-# DekDev - Professional Portfolio Website
+# On Dek Solutions
 
-A modern, responsive portfolio website showcasing my journey from healthcare to technology. Built with React frontend and Python backend, featuring an AI-powered chatbot and comprehensive project showcase.
+AI enablement and consulting for small businesses and individuals. This repo is the On Dek Solutions website (ondeksolutions.org): a React frontend served by a FastAPI backend, with a contact form and an AI chat assistant.
 
-![Portfolio Preview](frontend/public/portfolio-preview.png)
+## Stack
 
-## 🚀 Live Demo
+- **Frontend:** React 18 (Create React App / `react-scripts` 5), React Router, Framer Motion, Axios, React Query
+- **Backend:** Python 3.12, FastAPI, Uvicorn, Pydantic Settings
+- **Email:** SMTP (contact form)
+- **AI chat:** hosted LLM API (see the backend env vars below)
+- **Hosting:** Heroku, with the built frontend served by the backend on the same origin
 
-[Visit Live Site](https://your-deployed-site.herokuapp.com)
-
-## 🛠️ Tech Stack
-
-### Frontend
-- **React 18+** - Modern UI library
-- **React Router** - Client-side routing
-- **CSS3** - Custom styling with CSS variables
-- **Responsive Design** - Mobile-first approach
-
-### Backend (Coming Soon)
-- **Python** - Core backend language
-- **FastAPI** - Modern, fast web framework
-- **PostgreSQL** - Production database
-- **OpenAI API** - AI chatbot integration
-
-### Deployment
-- **Heroku** - Cloud platform
-- **GitHub Actions** - CI/CD pipeline
-
-## 🎯 Features
-
-- ✅ **Professional Portfolio** - Showcase of projects and skills
-- ✅ **Interactive Timeline** - Career journey from nursing to tech
-- ✅ **AI Chatbot** - Ask questions about my background
-- ✅ **Responsive Design** - Optimized for all devices
-- ✅ **Analytics Tracking** - Visitor insights and engagement
-- ✅ **Modern UI/UX** - Clean, professional design
-- 🔄 **Blog Section** - Coming soon
-- 🔄 **Admin Dashboard** - Content management
-
-## 🏃‍♂️ Quick Start
-
-### Prerequisites
-- Node.js 16+ and npm
-- Python 3.9+
-- Git
-
-### Frontend Setup
-```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/dekdev-site.git
-cd dekdev-site
-
-# Install frontend dependencies
-cd frontend
-npm install
-
-# Start development server
-npm start
-```
-
-The frontend will be available at `http://localhost:3000`
-
-### Backend Setup (Coming Soon)
-```bash
-# Set up Python virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-cd backend
-pip install -r requirements.txt
-
-# Start backend server
-uvicorn main:app --reload
-```
-
-## 📁 Project Structure
+## Layout
 
 ```
-dekdev-site/
-├── frontend/                 # React application
-│   ├── public/              # Static assets
-│   ├── src/
-│   │   ├── components/      # Reusable UI components
-│   │   ├── pages/           # Page components
-│   │   ├── services/        # API services
-│   │   └── styles/          # CSS files
-│   └── package.json
-├── backend/                 # Python API (coming soon)
-├── .gitignore
-└── README.md
+frontend/   React app (src/, public/)
+backend/    FastAPI app (main.py, routes/, services/, models/, config/, data/)
+package.json  root build hook used by Heroku (heroku-postbuild)
+Procfile      web process: uvicorn from backend/
+requirements.txt  points at backend/requirements.txt
+.python-version   Python version for Heroku
 ```
 
-## 🎨 Design Philosophy
+## Local development
 
-This portfolio reflects my unique journey combining healthcare experience with modern technology:
+Prerequisites: Node 22 (20+ works) and Python 3.12.
 
-- **Healthcare-Inspired** - Clean, accessible design prioritizing user experience
-- **Technology-Forward** - Modern web technologies and best practices
-- **Professional** - Suitable for corporate and startup environments
-- **Personal** - Authentic representation of my story and values
+1. **Backend**
 
-## 🚀 Deployment
+   ```bash
+   python3.12 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
 
-### Frontend (Netlify/Vercel)
-```bash
-npm run build
-# Deploy build folder
-```
+   Create `backend/.env` (it is git-ignored) with the variables listed below, then:
 
-### Full Stack (Heroku)
-```bash
-git push heroku main
-```
+   ```bash
+   cd backend
+   uvicorn main:app --reload --port 8000
+   ```
 
-## 🤝 Contributing
+2. **Frontend** (in a second terminal)
 
-While this is a personal portfolio, I welcome feedback and suggestions! Feel free to:
+   ```bash
+   cd frontend
+   npm install
+   npm start
+   ```
 
-1. Open an issue for bugs or suggestions
-2. Fork the repo for your own portfolio inspiration
-3. Share feedback on design or functionality
+   The dev server runs on http://localhost:3000 and proxies `/api` to http://localhost:8000 (the `proxy` entry in `frontend/package.json`). The frontend always calls relative `/api/...` paths. To point it at a different API, set `REACT_APP_API_URL` in an untracked `frontend/.env.local`.
 
-## 📈 Performance
+3. **Production-style check:** `npm run build` in `frontend/`, copy `frontend/build` to `backend/build`, and run uvicorn from `backend/`. The backend then serves the React app and the API on one port.
 
-- ⚡ **Lighthouse Score**: 95+ across all metrics
-- 📱 **Mobile Responsive**: Optimized for all screen sizes
-- 🔍 **SEO Optimized**: Meta tags and semantic HTML
-- ♿ **Accessible**: WCAG 2.1 AA compliant
+## Backend environment variables
 
-## 📝 License
+Names only. Set values in `backend/.env` locally and as Heroku config vars in production. Never commit them.
 
-This project is open source and available under the [MIT License](LICENSE).
+Required:
 
-## 📧 Contact
+- `SMTP_USERNAME`
+- `SMTP_PASSWORD`
+- `EMAIL_FROM`
+- `EMAIL_TO`
+- `OPENAI_API_KEY`
 
-**Derek** - [derek@dekdev.com](mailto:derek@dekdev.com)
+Optional:
 
-- 💼 LinkedIn: [linkedin.com/in/derek-dev](https://linkedin.com/in/derek-dev)
-- 📂 GitHub: [github.com/derek-dev](https://github.com/derek-dev)
-- 🌐 Portfolio: [dekdev.com](https://dekdev.com)
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `OPENAI_MODEL`
+- `OPENAI_MAX_TOKENS`
+- `OPENAI_TEMPERATURE`
+- `FRONTEND_URL`
+- `ENVIRONMENT`
+- `DEBUG`
+- `CANONICAL_HOST`
+- `PORT` (set by Heroku)
 
----
+The AI provider settings are changing with the chatbot update; check `backend/config/settings.py` for the current list.
 
-⭐ **Star this repo** if you find it helpful or inspiring for your own portfolio!
+## Deployment (Heroku)
 
-## 🔄 Development Status
+- Git remote: `https://git.heroku.com/dekdev-portfolio-api.git`
+- On deploy, the root `package.json` `heroku-postbuild` script builds the frontend and copies `frontend/build` to `backend/build`. The `Procfile` then runs uvicorn from `backend/`. The Node version comes from `engines.node` in the root `package.json` and the Python version from `.python-version`.
+- Secrets live in Heroku config vars (`heroku config:set NAME=value`), not in the repo. No `.env` files are committed.
+- **Domain redirect (`CANONICAL_HOST`):** off by default. When the `CANONICAL_HOST` config var is set (for example `www.ondeksolutions.org`), the backend answers every request whose `Host` differs with a 301 to the same path and query on that host. `/health` is exempt. Set it only after the domain's DNS points at Heroku and the domain is added to the app:
 
-- [x] Frontend core structure
-- [x] Professional photo integration
-- [x] Responsive design
-- [x] Component architecture
-- [ ] Backend API development
-- [ ] AI chatbot integration
-- [ ] Analytics dashboard
-- [ ] Blog functionality
-- [ ] Admin panel
-- [ ] Production deployment
+  ```bash
+  heroku config:set CANONICAL_HOST=www.ondeksolutions.org -a dekdev-portfolio-api
+  ```
 
----
-
-*Building the future, one line of code at a time.* 🚀
+  Unset it to turn the redirect off again.
