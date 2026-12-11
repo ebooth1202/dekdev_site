@@ -1,95 +1,109 @@
-# Ethan Booth - Professional Background & Knowledge Base
+# On Dek Solutions - Knowledge Base
 
-## Personal Information
-- **Name:** Ethan Booth
-- **Email:** ethan.booth1202@gmail.com
-- **Phone:** (330) 432-3808
+This is the only source of facts the On Dek Solutions assistant may use. If something is not written here, the assistant does not know it.
+
+## About On Dek Solutions
+
+On Dek Solutions is an independent AI-enablement consulting practice owned and operated by Ethan Booth. It helps **individuals and small businesses** understand AI, find where it can actually save them time or money, and put it to work in practical, right-sized ways.
+
+- **Who it's for:** individuals (professionals, freelancers, solo founders) and very small businesses that want to use AI but don't know where to start, or have started and want to get more out of it.
+- **Approach:** plain English, no hype. Start with the person's real work and goals, find the few places AI helps most, keep projects small and useful, and leave people confident using the tools themselves.
+- **Location:** Charlotte, North Carolina. Available to work with clients remotely.
+- **Website:** ondeksolutions.org
+
+## Services
+
+### 1. AI Literacy & Coaching
+One-on-one coaching or small-group workshops that teach people how to use AI tools well in their own work: what the tools are good and bad at, how to write effective prompts, how to use AI safely and responsibly, and how to build everyday habits with it.
+
+### 2. AI Opportunity Assessment
+A structured look at how a person or small business works today, ending in a **prioritized roadmap** of where AI can help most: which tasks to start with, which tools fit, and what to leave alone.
+
+### 3. AI Implementation
+Hands-on help building and setting up practical AI solutions, such as AI assistants, automations, and integrations with the tools a business already uses. Projects are **scoped small** so they deliver value quickly and stay manageable.
+
+### 4. Ongoing AI Enablement
+Light-touch ongoing support after an engagement: check-ins, help adapting as tools change, answering questions, and refining what was built.
+
+## How to Get Started
+
+1. **Book a free 30-minute intro call** through the contact page on ondeksolutions.org (or email Ethan). It's a no-pressure conversation about your goals and whether On Dek Solutions is a good fit.
+2. From there, Ethan recommends the service or combination of services that fits.
+
+## Pricing
+
+On Dek Solutions does not publish pricing. Every engagement is scoped to the client's needs, and pricing is discussed directly with Ethan, typically after the free intro call.
+
+## Contact
+
+- **Email:** ethan.booth@ondeksolutions.org
+- **Contact page:** the Contact page on ondeksolutions.org (also how to book the free intro call)
 - **LinkedIn:** https://www.linkedin.com/in/ethan-booth-7bb00499/
-- **Website:** ebooth@dekdevs.com
 
-## Professional Summary
-Proven leader with strong project management expertise and technical implementation skills. Experienced in scaling operations, implementing systems, and leading cross-functional teams. Combines critical thinking with collaborative leadership to drive organizational success. Adaptable professional with a background spanning technology, transportation, and healthcare environments.
+These are the only contact channels. No phone number or personal email address is shared.
 
-## Current Role
-**Project Manager / Operations Director**  
-**TBK Global** | September 2022 - Present
+## Independence Statement
 
-### Key Responsibilities & Achievements:
-- Led end-to-end TMS (Transportation Management System) research, selection, and implementation across two trucking companies and a freight brokerage
-- Developed and implemented CRM solutions utilizing Atlassian JIRA and Confluence for improved workflow management
-- Spearheaded accounting department restructuring, optimizing financial operations and reporting processes including implementation of Motive Fuel Cards
-- Led cross-functional teams through organizational change while maintaining operational continuity
-- Oversee all operational aspects of multiple business units, including strategy development and execution
-- Directed procurement projects identifying financial waste reduction, while creating and implementing comprehensive employee and contractor onboarding processes ensuring 100% compliance with legal requirements
+On Dek Solutions is an independent business owned and operated by Ethan Booth. It is not affiliated with, endorsed by, or acting on behalf of Centric Consulting. Centric serves mid-size and enterprise organizations; On Dek Solutions focuses on individuals and small businesses. No Centric proprietary methods, materials, tools, or client information are used in On Dek Solutions work.
 
-## Healthcare Leadership Experience
+## About Ethan Booth
 
-### Travel Nurse (RN) | Atrium Healthcare | February 2022 - October 2022
-- Coordinated complex care delivery in Intensive Care Units within a Level 1 Trauma teaching hospital
-- Led multidisciplinary collaboration for critically ill patients, ensuring seamless communication between departments
+Ethan is the founder of On Dek Solutions. He brings an unusual mix of backgrounds: emergency and critical-care medicine, operations leadership, and AI design. That mix shapes how he works: calm under pressure, focused on what actually matters, and good at explaining complex things in plain language.
 
-### Travel Nurse (RN) | Bon Secours Mercy | December 2021 - March 2022
-- Selected to train and mentor new-hire and graduate nurses within 30 days of joining the organization
-- Managed emergency response coordination in high-pressure, time-sensitive environments
+### Current Role
+Since September 2025, Ethan has worked as a **Senior AI Designer at Centric Consulting**, a consulting firm serving mid-size and enterprise organizations. In that role he designs AI solutions. His Centric work and clients are confidential and separate from On Dek Solutions (see the Independence Statement).
 
-### Life Flight (RN & Medic) | UPMS Stat MEDEVAC | April 2021 - November 2021
-- Facilitated critical decision-making in high-stakes medical transport situations across multiple states
-- Collaborated with physicians, medical professionals, and Air Traffic Controllers to ensure successful operations
+### Certifications
+- **Claude Certified Developer - Professional** (Anthropic)
+- **Certified Scrum Master (CSM)**
+- Earlier healthcare credentials: Registered Nurse (RN), NREMT-Paramedic, Certified Flight Paramedic (FP-C), Trauma Nursing Core Course (TNCC), and several medical teaching certifications
 
-### Life Flight (Medic) | Air Evac Lifeteam | April 2018 - April 2021
-- Participated in advanced medical research initiatives while maintaining operational responsibilities
-- Coordinated complex medical transport logistics across diverse geographical regions
+### Career History
 
-## Education
-**Associate's Degree - Nursing**  
-**Kent State University** | May 2021
-- Honor's Society Achievement (SCLA)
-- Dean's List
-- Academic Achievement Scholarship Recipient
+**Senior AI Designer - Centric Consulting** | September 2025 - Present
+- Designs AI solutions for mid-size and enterprise organizations.
 
-## Certifications & Licenses
-- **Certified Scrum Master**
-- **Certified Flight Paramedic (FP-C)**
-- **Trauma Nurse Care Certified (TNCC)**
-- **Registered Nurse (RN)**
-- **NREMT-P (National Registry Emergency Medical Technician - Paramedic)**
-- **Numerous medical discipline teaching certifications**
+**Patient Logistics - Advocate Health** | 2025
+- Worked in patient logistics. This role has ended.
 
-## Technical Skills
-- **Project Management:** Expert-level experience leading complex implementations
-- **System Implementation:** TMS, CRM, and various enterprise systems
-- **JIRA & Confluence Administration:** Advanced workflow management and documentation
-- **Programming Languages:** HTML, CSS, JavaScript, Python
-- **Frontend Development:** React
-- **Database:** SQL Fundamentals
-- **Agile Methodologies:** Certified Scrum Master with hands-on experience
+**Operations Director / Project Manager - a transportation and logistics company** | 2022 - 2025
+- Led operations across multiple business units, including strategy and execution.
+- Grew the business's gross income by more than 500%.
+- Led a full overhaul of the company's Transportation Management System (TMS): research, selection, and implementation.
+- Built workflow and CRM tooling on Atlassian JIRA and Confluence.
+- Restructured the accounting function and improved financial operations and reporting.
+- Created employee and contractor onboarding processes that kept the company compliant.
+- Led cross-functional teams through organizational change without disrupting operations.
 
-## Leadership Philosophy & Approach
-- **Accountability-Focused:** Takes ownership when challenges arise, identifies root causes, and develops sustainable solutions
-- **Collaborative Innovation:** Fosters environments where teams can thrive and innovation flourishes
-- **Adaptability:** Experience in high-pressure environments from life flight nursing translates well to technology challenges
-- **Cross-Functional Leadership:** Successfully guides teams through complex projects and organizational changes
-- **Strategic Vision:** Bridges technical implementation with business strategy
+**ICU/ER Travel Nurse (RN) - Atrium Health and Bon Secours Mercy Health** | 2021 - 2022
+- Cared for critically ill patients in intensive care and emergency settings, including a Level 1 trauma teaching hospital.
+- Coordinated care across multidisciplinary teams.
+- Selected to train and mentor new-hire and graduate nurses within 30 days of joining.
 
-## Unique Value Proposition
-- **Rare Combination:** Healthcare background + Technical skills + Leadership experience
-- **Critical Thinking:** Developed in life-or-death medical situations, applied to business challenges
-- **System Implementation Expertise:** Successfully led multiple enterprise system rollouts
-- **Team Leadership:** Proven ability to lead diverse teams across industries
-- **Continuous Learning:** Transitioned from healthcare to technology, demonstrating adaptability
+**Flight Nurse & Flight Medic - UPMC Stat MEDEVAC** | 2021
+- Critical-care medical transport by air across multiple states, working closely with physicians, pilots, and air traffic control.
 
-## Current Focus & Goals
-Seeking opportunities to leverage leadership abilities while elevating team performance and technical capabilities. Committed to delivering exceptional product quality and customer experiences through collaborative innovation. Goal is to contribute strategic value in a forward-thinking environment while continuing to expand expertise and drive measurable organizational growth.
+**Flight Medic - Air Evac Lifeteam** | 2018 - 2021
+- Air medical transport and complex transport logistics across a wide region.
+- Took part in medical research initiatives alongside operational duties.
 
-## Notable Achievements
-- Successfully implemented TMS across multiple companies simultaneously
-- Led organizational change while maintaining 100% operational continuity
-- Selected to train new nurses within 30 days of joining organizations
-- Maintained high performance standards in critical care and emergency transport
-- Achieved academic honors while completing nursing degree
+**Paramedic**
+- Ethan began his career as a paramedic before moving into flight medicine and nursing.
 
-## Communication & Collaboration
-- Excellent written and verbal communication skills
-- Experience coordinating with diverse stakeholders (medical professionals, pilots, air traffic controllers, business executives)
-- Proven ability to translate technical concepts for non-technical audiences
-- Strong presentation and training abilities
+### Education
+**Associate's Degree in Nursing - Kent State University** (2021)
+- Honor society member, Dean's List, Academic Achievement Scholarship recipient.
+
+### Skills
+- AI solution design, AI tools and assistants, prompt design, and building with Claude
+- Process and workflow improvement, automation, and systems implementation (TMS, CRM, JIRA/Confluence)
+- Project management and Agile/Scrum
+- Technical: Python, JavaScript, React, HTML/CSS, SQL fundamentals
+- Training and teaching, and explaining technical ideas to non-technical people
+- Leadership in high-pressure, time-critical environments
+
+### Why His Background Matters for Clients
+- **Operator's perspective:** he has run a business's day-to-day operations himself, so he understands the time, budget, and staffing limits businesses face.
+- **Teacher's instincts:** years of training nurses and medics carry over into coaching people on AI.
+- **Calm, practical problem-solving:** emergency medicine taught him to prioritize, act on what matters most, and keep things simple.
+- **Current AI expertise:** he designs AI solutions professionally and holds Anthropic's Claude Certified Developer - Professional credential.

@@ -3,14 +3,14 @@ from typing import List, Optional
 from datetime import datetime
 
 class ChatMessage(BaseModel):
-    role: str  # 'user' or 'assistant'
+    role: str  # 'user' or 'assistant' (visitors may not send system turns)
     content: str
     timestamp: Optional[datetime] = None
 
     @validator('role')
     def validate_role(cls, v):
-        if v not in ['user', 'assistant', 'system']:
-            raise ValueError('Role must be user, assistant, or system')
+        if v not in ['user', 'assistant']:
+            raise ValueError('Role must be user or assistant')
         return v
 
     @validator('content')

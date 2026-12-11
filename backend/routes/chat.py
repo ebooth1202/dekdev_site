@@ -5,8 +5,8 @@ from typing import Dict, List
 import logging
 from collections import defaultdict
 
-from models.chat_models import ChatRequest, ChatResponse, ChatError
-from services.chat_service import chat_service
+from models.chat_models import ChatRequest, ChatResponse
+from services.chat_service import chat_service, ChatServiceError
 from config.settings import settings
 
 logger = logging.getLogger(__name__)
@@ -39,7 +39,7 @@ def check_chat_rate_limit(client_ip: str) -> bool:
 
 @router.post("/chat", response_model=ChatResponse)
 async def chat_with_ai(chat_request: ChatRequest, request: Request):
-    """Handle chat requests with Ethan's AI assistant"""
+    """Handle chat requests with the On Dek Solutions assistant"""
 
     # Get client IP for rate limiting
     client_ip = request.client.host
@@ -69,17 +69,14 @@ async def chat_with_ai(chat_request: ChatRequest, request: Request):
     except Exception as e:
         logger.error(f"Error in chat endpoint: {e}")
 
-        # Return user-friendly error message
-        error_response = ChatError(
-            error=str(e),
-            error_code="CHAT_ERROR",
-            timestamp=datetime.now()
-        )
+        # The frontend shows `detail` directly in the chat window, so keep it
+        # a plain, visitor-safe string.
+        if isinstance(e, ChatServiceError):
+            message = str(e)
+        else:
+            message = "Sorry, I encountered an unexpected error. Please try again."
 
-        raise HTTPException(
-            status_code=500,
-            detail=error_response.dict()
-        )
+        raise HTTPException(status_code=500, detail=message)
 
 
 @router.get("/chat/suggestions")
@@ -103,13 +100,13 @@ async def get_suggested_questions():
 async def chat_health_check():
     """Health check endpoint for chat service"""
     try:
-        # Check if OpenAI API key is configured
-        if not settings.openai_api_key:
+        # Check if the Anthropic API key is configured
+        if not settings.anthropic_api_key:
             return JSONResponse(
                 status_code=500,
                 content={
                     "status": "unhealthy",
-                    "message": "OpenAI API key not configured"
+                    "message": "ANTHROPIC_API_KEY not configured"
                 }
             )
 
@@ -119,7 +116,7 @@ async def chat_health_check():
         return {
             "status": "healthy",
             "message": "Chat service is operational",
-            "openai_model": settings.openai_model,
+            "model": settings.chat_model,
             "knowledge_base_loaded": knowledge_available,
             "rate_limit": f"{settings.chat_rate_limit_per_minute} requests/minute"
         }

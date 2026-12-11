@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings
-from typing import List
+from typing import List, Optional
 import os
 
 
@@ -12,11 +12,15 @@ class Settings(BaseSettings):
     email_from: str
     email_to: str
 
-    # OpenAI Configuration
-    openai_api_key: str
-    openai_model: str = "gpt-3.5-turbo"
-    openai_max_tokens: int = 500
-    openai_temperature: float = 0.7
+    # AI chat configuration (Anthropic Claude)
+    anthropic_api_key: str = ""           # ANTHROPIC_API_KEY; chat returns errors without it, but the app still starts
+    chat_model: str = "claude-haiku-5-5"  # CHAT_MODEL
+    chat_max_tokens: int = 2048           # CHAT_MAX_TOKENS (includes the model's thinking tokens)
+    chat_effort: str = "low"              # CHAT_EFFORT: low | medium | high
+
+    # Legacy: the chatbot no longer uses OpenAI. Kept optional so an old .env
+    # that still sets OPENAI_API_KEY doesn't fail validation. Safe to remove.
+    openai_api_key: Optional[str] = None
 
     # API Configuration
     frontend_url: str = "http://localhost:3000"

@@ -10,7 +10,7 @@ const ChatBot = () => {
   const [messages, setMessages] = useState([
     {
       id: 1,
-      text: "Hi! I'm Ethan's AI assistant. Ask me anything about his background, experience, or projects!",
+      text: "Hi! I'm the On Dek Solutions assistant. Ask me how AI could help you or your business, or about Ethan's background.",
       sender: 'bot',
       timestamp: new Date()
     }
@@ -43,10 +43,10 @@ const ChatBot = () => {
       console.error('Failed to load suggested questions:', error);
       // Fallback to default suggestions
       setSuggestedQuestions([
+        "What does On Dek Solutions do?",
+        "How can AI help my small business?",
         "What's Ethan's background?",
-        "Tell me about his projects",
-        "What are his technical skills?",
-        "How did he transition from nursing to tech?"
+        "How do I get started?"
       ]);
     }
   };
@@ -141,7 +141,7 @@ const ChatBot = () => {
   const clearChat = () => {
     setMessages([{
       id: 1,
-      text: "Hi! I'm Ethan's AI assistant. Ask me anything about his background, experience, or projects!",
+      text: "Hi! I'm the On Dek Solutions assistant. Ask me how AI could help you or your business, or about Ethan's background.",
       sender: 'bot',
       timestamp: new Date()
     }]);
@@ -195,10 +195,10 @@ const ChatBot = () => {
       <button
         className={`chatbot-toggle ${isOpen ? 'hidden' : ''}`}
         onClick={toggleChat}
-        title="Chat with Ethan's AI"
+        title="Chat with the On Dek Solutions assistant"
       >
         <span className="toggle-icon">💬</span>
-        <span className="toggle-text">Ask AI about Ethan</span>
+        <span className="toggle-text">Ask On Dek AI</span>
       </button>
     </>
   );
