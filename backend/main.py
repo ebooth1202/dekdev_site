@@ -6,6 +6,10 @@ from fastapi.responses import FileResponse
 from pathlib import Path
 from routes.contact import router as contact_router
 from routes.chat import router as chat_router
+from routes.traffic import router as traffic_router
+from services import traffic_db
+from services.traffic_report import report_loop
+import asyncio
 import logging
 import uvicorn
 import os
@@ -59,6 +63,22 @@ async def canonical_host_redirect(request: Request, call_next):
 # Include API routers
 app.include_router(contact_router, prefix="/api", tags=["contact"])
 app.include_router(chat_router, prefix="/api", tags=["chat"])
+app.include_router(traffic_router, prefix="/api", tags=["traffic"])
+
+_background_tasks = []
+
+
+@app.on_event("startup")
+async def start_traffic_report():
+    # Nightly traffic email (only does anything when TRAFFIC_REPORT_TIME and DATABASE_URL are set)
+    _background_tasks.append(asyncio.create_task(report_loop()))
+
+
+@app.on_event("shutdown")
+async def stop_traffic_report():
+    for task in _background_tasks:
+        task.cancel()
+    traffic_db.close()
 
 
 # Registered before the catch-all route below, or that route would swallow it

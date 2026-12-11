@@ -75,6 +75,11 @@ Optional:
 - `ENVIRONMENT`
 - `DEBUG`
 - `CANONICAL_HOST`
+- `DATABASE_URL` (set by the Heroku Postgres add-on; site traffic tracking is off without it)
+- `TRAFFIC_READ_TOKEN` (read token for `/api/stats/*`)
+- `TRAFFIC_REPORT_TIME` (for example `21:00`; turns on the nightly traffic email)
+- `TRAFFIC_TZ` (default `America/New_York`)
+- `TRAFFIC_ALLOW_DEV` (`1` counts beacons from localhost, for local testing only)
 - `PORT` (set by Heroku)
 
 The AI provider settings are changing with the chatbot update; check `backend/config/settings.py` for the current list.
@@ -91,3 +96,12 @@ The AI provider settings are changing with the chatbot update; check `backend/co
   ```
 
   Unset it to turn the redirect off again.
+
+## Site traffic (first-party, cookieless)
+
+- `frontend/src/analytics.js` sends a beacon to `POST /api/t` on each page view, and again with the engaged time when the visitor leaves the page. The Workflow Snapshot (Netlify) sends the same beacons through a Netlify proxy rule. Events: `snapshot_link`, `snapshot_start`, `snapshot_submit`, `contact_submit`, `chat_open`.
+- `backend/routes/traffic.py` takes the beacons, drops bots and unknown hosts, and stores rows in Heroku Postgres (`backend/services/traffic_db.py`). No cookies, and no raw IPs are stored. A visitor is a hash of a daily salt + IP + user agent. The salt is replaced at midnight ET, and old salts are deleted. Rough location comes from the browser's time zone.
+- The read-only API needs `Authorization: Bearer $TRAFFIC_READ_TOKEN`: `GET /api/stats/summary?days=7` (or `?day=YYYY-MM-DD`, or `?start=&end=`), `GET /api/stats/raw?...` for row-level data, and `GET /api/stats/report?day=` to preview the nightly email.
+- `backend/services/traffic_report.py` sends the end-of-day email to `EMAIL_TO` at `TRAFFIC_REPORT_TIME`, at most once a day.
+- To stop counting your own browser, open the site once with `?notrack` (and `?track` to undo). Do this on www and on the Workflow Snapshot separately.
+- The dashboard and reports live in the ods folder (`tracking/web-traffic/`, skill `ods-traffic`).

@@ -4,6 +4,7 @@ import ChatMessage from './ChatMessage';
 import ChatInput from './ChatInput';
 import './ChatBot.css';
 import { API_ENDPOINTS } from '../../config/api';
+import { trackEvent } from '../../analytics';
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -135,6 +136,7 @@ const ChatBot = () => {
   };
 
   const toggleChat = () => {
+    if (!isOpen) trackEvent('chat_open');
     setIsOpen(!isOpen);
   };
 

@@ -9,6 +9,7 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import ChatBot from './components/chat/ChatBot';
 import './styles/App.css';
+import { PageTracker } from './analytics';
 
 // Start each page at the top when the route changes.
 const ScrollToTop = () => {
@@ -23,6 +24,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
+      <PageTracker />
       <div className="app">
         <a href="#main" className="skip-link">Skip to content</a>
         <Header />

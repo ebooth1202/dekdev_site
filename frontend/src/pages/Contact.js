@@ -4,6 +4,7 @@ import Icon from '../components/common/Icon';
 import { SITE } from '../config/site';
 import './Contact.css';
 import { API_ENDPOINTS } from '../config/api';
+import { trackEvent } from '../analytics';
 
 const SNAPSHOT = 'Free workflow snapshot';
 const TALK = 'Talk it through on a call';
@@ -86,6 +87,7 @@ const Contact = () => {
       if (response.ok) {
         const firstName = formData.name.trim().split(/\s+/)[0];
         setOffer(formData.interest);
+        trackEvent('contact_submit');
         setFormData(EMPTY_FORM);
         setStatus({
           type: 'success',
