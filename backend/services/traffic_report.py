@@ -34,6 +34,7 @@ PAGE_NAMES = {
     ("www", "/about"): "About",
     ("www", "/contact"): "Contact",
     ("www", "/hi"): "QR page (sweatshirt)",
+    ("www", "/hey"): "QR page (from my wife)",
 }
 
 US_ZONES = {
@@ -169,22 +170,24 @@ def build_report(day: date) -> Dict[str, str]:
         + (f' &nbsp;<span style="color:{MUTED}">({snap["link_clicks"]} clicked through from the main site)</span>' if snap["link_clicks"] else "")
         + "</p>")
 
-    qr = s.get("qr") or {}
-    qr_html = ""
-    if qr.get("scans"):
+    qr_lines = []
+    for c in s.get("qr_codes") or []:
+        if not c.get("scans"):
+            continue
         where = []
-        if qr.get("to_home"):
-            where.append(f'{qr["to_home"]} to Home')
-        if qr.get("to_snapshot"):
-            where.append(f'{qr["to_snapshot"]} to the Workflow Snapshot')
-        qr_html = (
-            f'<h2 style="font-size:15px;color:{NAVY};margin:22px 0 8px;border-bottom:2px solid {BLUE};padding-bottom:4px">QR scans (sweatshirt)</h2>'
-            f'<p style="font-size:14px;color:#1B2635;margin:0">'
-            f'<b>{qr["scans"]}</b> scan{"s" if qr["scans"] != 1 else ""} &nbsp;&rarr;&nbsp; '
-            f'<b>{qr["tapped"]}</b> tapped through'
+        if c.get("to_home"):
+            where.append(f'{c["to_home"]} to Home')
+        if c.get("to_snapshot"):
+            where.append(f'{c["to_snapshot"]} to the Workflow Snapshot')
+        qr_lines.append(
+            f'<p style="font-size:14px;color:#1B2635;margin:0 0 4px">{e(c["label"])}: '
+            f'<b>{c["scans"]}</b> scan{"s" if c["scans"] != 1 else ""} &nbsp;&rarr;&nbsp; '
+            f'<b>{c["tapped"]}</b> tapped through'
             + (f' <span style="color:{MUTED}">({", ".join(where)})</span>' if where else "")
-            + (f' &nbsp;<span style="color:{MUTED}">&middot; {qr["played"]} played with the dots</span>' if qr.get("played") else "")
+            + (f' &nbsp;<span style="color:{MUTED}">&middot; {c["played"]} played with the dots</span>' if c.get("played") else "")
             + "</p>")
+    qr_html = (f'<h2 style="font-size:15px;color:{NAVY};margin:22px 0 8px;border-bottom:2px solid {BLUE};padding-bottom:4px">QR codes</h2>'
+               + "".join(qr_lines)) if qr_lines else ""
 
     steps = {r["step"]: r["visitors"] for r in s.get("snapshot_steps", [])}
     if steps:
@@ -236,7 +239,8 @@ def build_report(day: date) -> Dict[str, str]:
     lines = [subject, "", f"{nice_day} ({through})", "",
              f"Visitors: {t['visitors']}  Page views: {t['pageviews']}  Avg visit: {fmt_secs(t['avg_session_sec'])}",
              f"Workflow Snapshot: {snap['visitors']} opened, {snap['starts']} started, {snap['submits']} submitted",
-             *([f"QR scans: {s['qr']['scans']}, {s['qr']['tapped']} tapped through"] if (s.get("qr") or {}).get("scans") else []), "",
+             *[f"QR code, {c['label']}: {c['scans']} scans, {c['tapped']} tapped through"
+               for c in s.get("qr_codes") or [] if c.get("scans")], "",
              "Top pages:"] + [f"  {p[0]}: {p[1]} views" for p in pages] + ["", "Sources:"] + \
             [f"  {r[0]}: {r[1]} visitors" for r in sources]
     return {"subject": subject, "html": html_body, "text": "\n".join(lines)}

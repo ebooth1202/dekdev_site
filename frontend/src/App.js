@@ -7,7 +7,7 @@ import Home from './pages/Home';
 import Services from './pages/Services';
 import About from './pages/About';
 import Contact from './pages/Contact';
-import Hi from './pages/Hi';
+import Hi, { qrPageKey } from './pages/Hi';
 import ChatBot from './components/chat/ChatBot';
 import './styles/App.css';
 import { PageTracker } from './analytics';
@@ -21,13 +21,12 @@ const ScrollToTop = () => {
   return null;
 };
 
-// The sweatshirt QR page (/hi) stands alone: no header, footer or chat, and it is
-// linked from nowhere on the site. Matched case-insensitively, like the routes.
-const isQrPage = (pathname) => pathname.toLowerCase().replace(/\/+$/, '') === '/hi';
-
+// The QR code pages (/hi, /hey) stand alone: no header, footer or chat, and they
+// are linked from nowhere on the site. Matched case-insensitively, like the routes.
 const Shell = () => {
   const { pathname } = useLocation();
-  if (isQrPage(pathname)) return <Hi />;
+  const qrPage = qrPageKey(pathname);
+  if (qrPage) return <Hi key={qrPage} page={qrPage} />;
   return (
     <div className="app">
       <a href="#main" className="skip-link">Skip to content</a>

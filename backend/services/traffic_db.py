@@ -26,6 +26,14 @@ logger = logging.getLogger(__name__)
 
 REPORT_TZ = ZoneInfo(os.environ.get("TRAFFIC_TZ", "America/New_York"))
 
+# Pages only reachable from a printed QR code (www, lower-case path, no trailing slash).
+# A visit that starts on one gets `source` (unless it carries utm tags); `label` names
+# the code in the stats. Paths must match QR_PAGES in frontend/src/pages/Hi.js.
+QR_CODES = {
+    "/hi": {"source": "QR scan", "label": "Sweatshirt"},
+    "/hey": {"source": "QR scan (wife)", "label": "From my wife"},
+}
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS traffic_pageviews (
     id           BIGSERIAL PRIMARY KEY,
@@ -354,18 +362,35 @@ def summary(start: date, end: date, recent_limit: int = 50) -> Dict[str, Any]:
         snap["completion_rate"] = _num(100.0 * snap["submits"] / snap["starts"]) if snap["starts"] else None
         out["snapshot"] = snap
 
-        # Sweatshirt QR code: scans land on www /hi; qr_enter = tapped through to the site
-        qr = _rows(conn, """
-            SELECT
-              (SELECT count(*) FROM traffic_pageviews WHERE site = 'www' AND lower(rtrim(path, '/')) = '/hi'
-                 AND ts >= %(t0)s AND ts < %(t1)s) AS scans,
-              (SELECT count(DISTINCT visitor) FROM traffic_pageviews WHERE site = 'www' AND lower(rtrim(path, '/')) = '/hi'
-                 AND ts >= %(t0)s AND ts < %(t1)s) AS visitors,
-              (SELECT count(DISTINCT pv_id) FROM traffic_events WHERE name = 'qr_play' AND ts >= %(t0)s AND ts < %(t1)s) AS played,
-              (SELECT count(DISTINCT pv_id) FROM traffic_events WHERE name = 'qr_enter' AND ts >= %(t0)s AND ts < %(t1)s) AS tapped,
-              (SELECT count(DISTINCT pv_id) FROM traffic_events WHERE name = 'qr_enter' AND target = '/' AND ts >= %(t0)s AND ts < %(t1)s) AS to_home,
-              (SELECT count(DISTINCT pv_id) FROM traffic_events WHERE name = 'qr_enter' AND target = 'Workflow Snapshot' AND ts >= %(t0)s AND ts < %(t1)s) AS to_snapshot
-            """, p)[0]
+        # QR codes: scans land on a QR page (QR_CODES); qr_enter = tapped through to the site.
+        # qr_codes has one row per code; qr is the total across codes.
+        qp = {**p, "qr_paths": list(QR_CODES)}
+        views = {r["code"]: r for r in _rows(conn, """
+            SELECT lower(rtrim(path, '/')) AS code, count(*) AS scans, count(DISTINCT visitor) AS visitors
+            FROM traffic_pageviews
+            WHERE site = 'www' AND lower(rtrim(path, '/')) = ANY(%(qr_paths)s) AND ts >= %(t0)s AND ts < %(t1)s
+            GROUP BY 1""", qp)}
+        acts = {r["code"]: r for r in _rows(conn, """
+            SELECT lower(rtrim(path, '/')) AS code,
+                   count(DISTINCT pv_id) FILTER (WHERE name = 'qr_play') AS played,
+                   count(DISTINCT pv_id) FILTER (WHERE name = 'qr_enter') AS tapped,
+                   count(DISTINCT pv_id) FILTER (WHERE name = 'qr_enter' AND target = '/') AS to_home,
+                   count(DISTINCT pv_id) FILTER (WHERE name = 'qr_enter' AND target = 'Workflow Snapshot') AS to_snapshot
+            FROM traffic_events
+            WHERE name IN ('qr_play', 'qr_enter') AND lower(rtrim(path, '/')) = ANY(%(qr_paths)s)
+              AND ts >= %(t0)s AND ts < %(t1)s
+            GROUP BY 1""", qp)}
+        keys = ("scans", "visitors", "played", "tapped", "to_home", "to_snapshot")
+        codes = []
+        for path, info in QR_CODES.items():
+            row = {"path": path, "label": info["label"], "source": info["source"]}
+            for k in keys:
+                src = views if k in ("scans", "visitors") else acts
+                row[k] = int((src.get(path) or {}).get(k) or 0)
+            row["tap_rate"] = _num(100.0 * row["tapped"] / row["scans"]) if row["scans"] else None
+            codes.append(row)
+        out["qr_codes"] = codes
+        qr = {k: sum(c[k] for c in codes) for k in keys}
         qr["tap_rate"] = _num(100.0 * qr["tapped"] / qr["scans"]) if qr["scans"] else None
         out["qr"] = qr
 
