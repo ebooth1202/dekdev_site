@@ -95,6 +95,8 @@ if os.path.exists("build"):
     # Browsers must re-check index.html on every visit so a new deploy shows up
     # right away; /static assets have hashed names and can be cached normally.
     NO_CACHE = {"Cache-Control": "no-cache"}
+    # Pages kept out of search results (the sweatshirt QR page): sent with noindex.
+    HIDDEN_PAGES = {"hi"}
 
     @app.get("/")
     async def serve_react_app():
@@ -111,7 +113,10 @@ if os.path.exists("build"):
         candidate = (BUILD_DIR / path).resolve()
         if candidate.is_file() and BUILD_DIR in candidate.parents:
             return FileResponse(candidate)
-        return FileResponse(BUILD_DIR / "index.html", headers=NO_CACHE)
+        headers = dict(NO_CACHE)
+        if path.lower().strip("/") in HIDDEN_PAGES:
+            headers["X-Robots-Tag"] = "noindex, nofollow"
+        return FileResponse(BUILD_DIR / "index.html", headers=headers)
 else:
     @app.get("/")
     async def root():

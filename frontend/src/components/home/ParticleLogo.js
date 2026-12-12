@@ -3,6 +3,9 @@
 // the dots aside like a wake in water; they spring back into place. Dot positions and colors
 // are sampled from the real logo file (public/logo.svg), so swapping that file for final
 // artwork updates this too. Respects reduced motion (static dots, no animation).
+// Optional props (used by the QR landing page, /hi):
+//   burst   set true to send every dot flying outward (an exit moment)
+//   onPlay  called once, the first time the pointer or a finger moves through the dots
 import React, { useEffect, useRef } from 'react';
 import './ParticleLogo.css';
 
@@ -44,8 +47,18 @@ function wordmarkBounds(data, w, h) {
   return { left, right, top, bottom };
 }
 
-const ParticleLogo = () => {
+const ParticleLogo = ({ burst = false, onPlay }) => {
   const canvasRef = useRef(null);
+  const playRef = useRef(onPlay);
+  const burstRef = useRef(null); // set by the effect below: starts the burst
+
+  useEffect(() => {
+    playRef.current = onPlay;
+  }, [onPlay]);
+
+  useEffect(() => {
+    if (burst && burstRef.current) burstRef.current();
+  }, [burst]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -63,6 +76,8 @@ const ParticleLogo = () => {
     let built = false;
     let colors = PALETTE.light;
     let sample = null; // { data, w, h, bounds }
+    let bursting = false;
+    let played = false;
     const pointer = { x: 0, y: 0, vx: 0, vy: 0, active: false };
 
     const readTheme = () => {
@@ -138,6 +153,14 @@ const ParticleLogo = () => {
       const r2 = reach * reach;
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
+        if (bursting) {
+          // Fly outward with a little drag; no spring back.
+          p.vx *= 0.985;
+          p.vy *= 0.985;
+          p.x += p.vx;
+          p.y += p.vy;
+          continue;
+        }
         // A gentle shimmer so the logo feels alive even when nobody touches it.
         const wobble = Math.sin(t * 1.4 + p.hx * 0.035 + p.phase * 0.25) * 0.7;
         let ax = (p.hx - p.x) * SPRING;
@@ -186,10 +209,33 @@ const ParticleLogo = () => {
       pointer.x = x;
       pointer.y = y;
       pointer.active = inside;
+      if (!played && x > 0 && y > 0 && x < rect.width && y < rect.height) {
+        played = true;
+        if (playRef.current) playRef.current();
+      }
     }
     function onLeave() {
       pointer.active = false;
     }
+    // A finger lifting off the screen leaves no hovering pointer behind.
+    function onUp(e) {
+      if (e.pointerType !== 'mouse') pointer.active = false;
+    }
+
+    burstRef.current = () => {
+      if (bursting || reduce) return;
+      bursting = true;
+      pointer.active = false;
+      particles.forEach((p) => {
+        const dx = p.x - W / 2;
+        const dy = p.y - H / 2;
+        const d = Math.sqrt(dx * dx + dy * dy) || 1;
+        const speed = 6 + Math.random() * 16;
+        p.vx = (dx / d) * speed + (Math.random() - 0.5) * 6;
+        p.vy = (dy / d) * speed + (Math.random() - 0.5) * 6;
+      });
+      schedule();
+    };
 
     const img = new Image();
     img.onload = () => {
@@ -228,6 +274,8 @@ const ParticleLogo = () => {
       } else schedule();
     };
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerup', onUp, { passive: true });
+    window.addEventListener('pointercancel', onUp, { passive: true });
     document.addEventListener('pointerleave', onLeave);
     window.addEventListener('blur', onLeave);
     document.addEventListener('visibilitychange', onVisibility);
@@ -240,6 +288,9 @@ const ParticleLogo = () => {
       resizeWatch.disconnect();
       viewWatch.disconnect();
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      burstRef.current = null;
       document.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('blur', onLeave);
       document.removeEventListener('visibilitychange', onVisibility);

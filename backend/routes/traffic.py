@@ -32,7 +32,10 @@ SITES = {
 OWN_HOSTS = {"ondeksolutions.org", "www.ondeksolutions.org", "start.ondeksolutions.org",
              "dekdev-portfolio-api-fe8baf3e040a.herokuapp.com"}
 EVENT_NAMES = {"snapshot_start", "snapshot_submit", "snapshot_link", "snapshot_step", "contact_start",
-               "contact_submit", "chat_open", "chat_message", "click"}
+               "contact_submit", "chat_open", "chat_message", "click", "qr_enter", "qr_play"}
+# Pages only reachable from a printed QR code: a visit that starts on one gets this source
+# (unless it carries utm tags). www.ondeksolutions.org/hi is the code on Ethan's sweatshirt.
+QR_PAGES = {"/hi": "QR scan"}
 BOT_RE = re.compile(
     r"bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|"
     r"embedly|quora link|whatsapp|python-|curl/|wget|httpclient|monitor|uptime|scan",
@@ -202,6 +205,8 @@ async def collect(request: Request):
             first = bool(d.get("f"))
             utm_source = _clip(utm.get("s"), 60)
             source = _source(ref, utm_source) if first else None
+            if first and site == "www" and not utm_source:
+                source = QR_PAGES.get(path.lower().rstrip("/"), source)
             try:
                 screen_w = int(d.get("w")) if d.get("w") is not None else None
             except (TypeError, ValueError):

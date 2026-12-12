@@ -354,6 +354,21 @@ def summary(start: date, end: date, recent_limit: int = 50) -> Dict[str, Any]:
         snap["completion_rate"] = _num(100.0 * snap["submits"] / snap["starts"]) if snap["starts"] else None
         out["snapshot"] = snap
 
+        # Sweatshirt QR code: scans land on www /hi; qr_enter = tapped through to the site
+        qr = _rows(conn, """
+            SELECT
+              (SELECT count(*) FROM traffic_pageviews WHERE site = 'www' AND lower(rtrim(path, '/')) = '/hi'
+                 AND ts >= %(t0)s AND ts < %(t1)s) AS scans,
+              (SELECT count(DISTINCT visitor) FROM traffic_pageviews WHERE site = 'www' AND lower(rtrim(path, '/')) = '/hi'
+                 AND ts >= %(t0)s AND ts < %(t1)s) AS visitors,
+              (SELECT count(DISTINCT pv_id) FROM traffic_events WHERE name = 'qr_play' AND ts >= %(t0)s AND ts < %(t1)s) AS played,
+              (SELECT count(DISTINCT pv_id) FROM traffic_events WHERE name = 'qr_enter' AND ts >= %(t0)s AND ts < %(t1)s) AS tapped,
+              (SELECT count(DISTINCT pv_id) FROM traffic_events WHERE name = 'qr_enter' AND target = '/' AND ts >= %(t0)s AND ts < %(t1)s) AS to_home,
+              (SELECT count(DISTINCT pv_id) FROM traffic_events WHERE name = 'qr_enter' AND target = 'Workflow Snapshot' AND ts >= %(t0)s AND ts < %(t1)s) AS to_snapshot
+            """, p)[0]
+        qr["tap_rate"] = _num(100.0 * qr["tapped"] / qr["scans"]) if qr["scans"] else None
+        out["qr"] = qr
+
         # What people clicked (links and buttons), most clicked first
         out["clicks"] = _rows(conn, """
             SELECT site, path, COALESCE(section, '') AS section, label, COALESCE(target, '') AS target,

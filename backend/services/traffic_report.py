@@ -33,6 +33,7 @@ PAGE_NAMES = {
     ("www", "/services"): "Services",
     ("www", "/about"): "About",
     ("www", "/contact"): "Contact",
+    ("www", "/hi"): "QR page (sweatshirt)",
 }
 
 US_ZONES = {
@@ -70,7 +71,7 @@ def location_label(tz: Optional[str]) -> str:
 def page_label(site: str, path: str) -> str:
     if site == "start":
         return "Workflow Snapshot"
-    return PAGE_NAMES.get((site, path.rstrip("/") or "/"), path)
+    return PAGE_NAMES.get((site, path.lower().rstrip("/") or "/"), path)
 
 
 def fmt_secs(s: Optional[float]) -> str:
@@ -106,6 +107,9 @@ def build_report(day: date) -> Dict[str, str]:
                f"{t['visitors']} visitor{'s' if t['visitors'] != 1 else ''}, {t['pageviews']} page views")
     if snap["submits"]:
         subject += f", {snap['submits']} Workflow Snapshot{'s' if snap['submits'] != 1 else ''}"
+    qr_scans = (s.get("qr") or {}).get("scans") or 0
+    if qr_scans:
+        subject += f", {qr_scans} QR scan{'s' if qr_scans != 1 else ''}"
 
     def kpi(label, value, sub=""):
         return (f'<td style="padding:12px 10px;background:{SOFT};border-radius:8px;text-align:left;vertical-align:top;width:25%">'
@@ -165,6 +169,23 @@ def build_report(day: date) -> Dict[str, str]:
         + (f' &nbsp;<span style="color:{MUTED}">({snap["link_clicks"]} clicked through from the main site)</span>' if snap["link_clicks"] else "")
         + "</p>")
 
+    qr = s.get("qr") or {}
+    qr_html = ""
+    if qr.get("scans"):
+        where = []
+        if qr.get("to_home"):
+            where.append(f'{qr["to_home"]} to Home')
+        if qr.get("to_snapshot"):
+            where.append(f'{qr["to_snapshot"]} to the Workflow Snapshot')
+        qr_html = (
+            f'<h2 style="font-size:15px;color:{NAVY};margin:22px 0 8px;border-bottom:2px solid {BLUE};padding-bottom:4px">QR scans (sweatshirt)</h2>'
+            f'<p style="font-size:14px;color:#1B2635;margin:0">'
+            f'<b>{qr["scans"]}</b> scan{"s" if qr["scans"] != 1 else ""} &nbsp;&rarr;&nbsp; '
+            f'<b>{qr["tapped"]}</b> tapped through'
+            + (f' <span style="color:{MUTED}">({", ".join(where)})</span>' if where else "")
+            + (f' &nbsp;<span style="color:{MUTED}">&middot; {qr["played"]} played with the dots</span>' if qr.get("played") else "")
+            + "</p>")
+
     steps = {r["step"]: r["visitors"] for r in s.get("snapshot_steps", [])}
     if steps:
         names = ["About you", "Your tools", "How work flows", "AI today", "Where you want to go", "Review"]
@@ -197,6 +218,7 @@ def build_report(day: date) -> Dict[str, str]:
     {kpi("Bounce rate", f'{round(t["bounce_rate"])}%' if t["bounce_rate"] is not None else "-", "left after one page")}
   </tr></table>
   {snap_html}
+  {qr_html}
   {hours_html}
   {table("Top pages", ["Page", "Views", "Visitors", "Avg time"], pages)}
   {clicks_html}
@@ -213,7 +235,8 @@ def build_report(day: date) -> Dict[str, str]:
 
     lines = [subject, "", f"{nice_day} ({through})", "",
              f"Visitors: {t['visitors']}  Page views: {t['pageviews']}  Avg visit: {fmt_secs(t['avg_session_sec'])}",
-             f"Workflow Snapshot: {snap['visitors']} opened, {snap['starts']} started, {snap['submits']} submitted", "",
+             f"Workflow Snapshot: {snap['visitors']} opened, {snap['starts']} started, {snap['submits']} submitted",
+             *([f"QR scans: {s['qr']['scans']}, {s['qr']['tapped']} tapped through"] if (s.get("qr") or {}).get("scans") else []), "",
              "Top pages:"] + [f"  {p[0]}: {p[1]} views" for p in pages] + ["", "Sources:"] + \
             [f"  {r[0]}: {r[1]} visitors" for r in sources]
     return {"subject": subject, "html": html_body, "text": "\n".join(lines)}
