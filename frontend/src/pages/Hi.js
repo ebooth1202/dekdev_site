@@ -51,10 +51,11 @@ export const qrPageKey = (pathname) => {
 
 const EXIT_MS = 600;
 
-function useHiddenPageMeta() {
+// Hidden pages (QR pages, /meet): their own tab title, and kept out of search results.
+export function useHiddenPageMeta(title = 'Hi there | On Dek Solutions') {
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = 'Hi there | On Dek Solutions';
+    document.title = title;
     const robots = document.createElement('meta');
     robots.name = 'robots';
     robots.content = 'noindex, nofollow';
@@ -63,7 +64,7 @@ function useHiddenPageMeta() {
       document.title = prevTitle;
       robots.remove();
     };
-  }, []);
+  }, [title]);
 }
 
 const Hi = ({ page = '/hi' }) => {

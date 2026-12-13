@@ -35,6 +35,7 @@ PAGE_NAMES = {
     ("www", "/contact"): "Contact",
     ("www", "/hi"): "QR page (sweatshirt)",
     ("www", "/hey"): "QR page (from my wife)",
+    ("www", "/meet"): "QR page (in person)",
 }
 
 US_ZONES = {
@@ -175,6 +176,10 @@ def build_report(day: date) -> Dict[str, str]:
         if not c.get("scans"):
             continue
         where = []
+        if c.get("to_card"):
+            where.append(f'{c["to_card"]} saved your contact card')
+        if c.get("to_booking"):
+            where.append(f'{c["to_booking"]} opened your booking page')
         if c.get("to_home"):
             where.append(f'{c["to_home"]} to Home')
         if c.get("to_snapshot"):

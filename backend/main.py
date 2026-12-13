@@ -96,7 +96,10 @@ if os.path.exists("build"):
     # right away; /static assets have hashed names and can be cached normally.
     NO_CACHE = {"Cache-Control": "no-cache"}
     # Pages kept out of search results (the QR code pages): sent with noindex.
-    HIDDEN_PAGES = {"hi", "hey"}
+    HIDDEN_PAGES = {"hi", "hey", "meet"}
+    # Ethan's contact card (offered on /meet). text/vcard makes an iPhone open
+    # "Add to Contacts" instead of showing the file.
+    VCARD_HEADERS = {"X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-cache"}
 
     @app.get("/")
     async def serve_react_app():
@@ -112,6 +115,8 @@ if os.path.exists("build"):
             return JSONResponse({"detail": "Not found"}, status_code=404)
         candidate = (BUILD_DIR / path).resolve()
         if candidate.is_file() and BUILD_DIR in candidate.parents:
+            if candidate.suffix.lower() == ".vcf":
+                return FileResponse(candidate, media_type="text/vcard; charset=utf-8", headers=VCARD_HEADERS)
             return FileResponse(candidate)
         headers = dict(NO_CACHE)
         if path.lower().strip("/") in HIDDEN_PAGES:

@@ -8,6 +8,7 @@ import Services from './pages/Services';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Hi, { qrPageKey } from './pages/Hi';
+import Meet, { isMeetPage } from './pages/Meet';
 import ChatBot from './components/chat/ChatBot';
 import './styles/App.css';
 import { PageTracker } from './analytics';
@@ -21,12 +22,14 @@ const ScrollToTop = () => {
   return null;
 };
 
-// The QR code pages (/hi, /hey) stand alone: no header, footer or chat, and they
-// are linked from nowhere on the site. Matched case-insensitively, like the routes.
+// The QR code pages (/hi, /hey, and /meet for people Ethan meets in person) stand
+// alone: no header, footer or chat, and they are linked from nowhere on the site.
+// Matched case-insensitively, like the routes.
 const Shell = () => {
   const { pathname } = useLocation();
   const qrPage = qrPageKey(pathname);
   if (qrPage) return <Hi key={qrPage} page={qrPage} />;
+  if (isMeetPage(pathname)) return <Meet />;
   return (
     <div className="app">
       <a href="#main" className="skip-link">Skip to content</a>

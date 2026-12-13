@@ -12,7 +12,11 @@ export const SITE = {
   location: 'Charlotte, NC',
   // The Workflow Snapshot questionnaire (its own Netlify site). Opens in the same tab and has a
   // clear "Back to On Dek Solutions" link; answers autosave, so leaving mid-way loses nothing.
-  snapshotUrl: 'https://start.ondeksolutions.org/snapshot-5c5411edb4/'
+  snapshotUrl: 'https://start.ondeksolutions.org/snapshot-5c5411edb4/',
+  // Google Calendar booking page for the free 30-minute call ("30-min Snapshot Review").
+  // The public site doesn't link it (the call comes after the Snapshot); only /meet, the page
+  // behind Ethan's in-person QR code, offers it, because those people have already met him.
+  bookingUrl: 'https://calendar.app.google/2Ecs2fyT6urnMNm18'
 };
 
 export const NAV_ITEMS = [

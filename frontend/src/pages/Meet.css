@@ -1,0 +1,212 @@
+/* src/pages/Meet.css - the in-person QR page (/meet). Phone first. */
+
+.meet-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hero-bg);
+  color: var(--text);
+  padding: 1.5rem 1.25rem 2rem;
+}
+
+.meet-inner {
+  width: 100%;
+  max-width: 28rem;
+  text-align: center;
+}
+
+.meet-photo {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.meet-name {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+  letter-spacing: 0.01em;
+}
+
+.meet-title {
+  margin: 0.6rem 0 0.75rem;
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  line-height: 1.15;
+  color: var(--heading);
+  letter-spacing: -0.01em;
+}
+
+.meet-body {
+  margin: 0 auto 1.5rem;
+  max-width: 25rem;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.meet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  text-align: left;
+}
+
+.meet-action {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  color: var(--heading);
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.meet-action:hover,
+.meet-action:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.meet-action:active {
+  transform: scale(0.99);
+}
+
+.meet-action.is-primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.meet-action.is-primary:hover,
+.meet-action.is-primary:focus-visible {
+  background: var(--btn-primary-bg-hover);
+  border-color: var(--btn-primary-bg-hover);
+}
+
+.meet-icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.meet-action.is-primary .meet-icon {
+  stroke: currentColor;
+}
+
+.meet-action-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.meet-action-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.meet-action-sub {
+  font-size: 0.86rem;
+  color: var(--text-subtle);
+}
+
+.meet-action.is-primary .meet-action-sub {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.meet-action-arrow {
+  flex: none;
+  font-size: 1.1rem;
+  color: var(--text-subtle);
+  transition: transform 0.2s ease;
+}
+
+.meet-action.is-primary .meet-action-arrow {
+  color: inherit;
+}
+
+.meet-action:hover .meet-action-arrow,
+.meet-action:focus-visible .meet-action-arrow {
+  transform: translateX(3px);
+}
+
+.meet-site {
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding: 0.4rem 0.5rem; /* bigger tap target */
+  font-size: 0.95rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.meet-site:hover {
+  color: var(--accent-hover);
+}
+
+/* A gentle settle-in on arrival. */
+.meet-photo,
+.meet-name,
+.meet-title,
+.meet-body,
+.meet-actions,
+.meet-site {
+  animation: meet-rise 0.5s ease both;
+}
+.meet-name { animation-delay: 0.08s; }
+.meet-title { animation-delay: 0.16s; }
+.meet-body { animation-delay: 0.26s; }
+.meet-actions { animation-delay: 0.36s; }
+.meet-site { animation-delay: 0.46s; }
+
+@keyframes meet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .meet-page {
+    padding: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meet-photo,
+  .meet-name,
+  .meet-title,
+  .meet-body,
+  .meet-actions,
+  .meet-site {
+    animation: none;
+  }
+  .meet-action,
+  .meet-action-arrow {
+    transition: none;
+  }
+}

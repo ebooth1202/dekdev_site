@@ -26,12 +26,14 @@ logger = logging.getLogger(__name__)
 
 REPORT_TZ = ZoneInfo(os.environ.get("TRAFFIC_TZ", "America/New_York"))
 
-# Pages only reachable from a printed QR code (www, lower-case path, no trailing slash).
+# Pages only reachable from a QR code (www, lower-case path, no trailing slash).
 # A visit that starts on one gets `source` (unless it carries utm tags); `label` names
-# the code in the stats. Paths must match QR_PAGES in frontend/src/pages/Hi.js.
+# the code in the stats. Paths must match QR_PAGES in frontend/src/pages/Hi.js, and
+# MEET_PATH in frontend/src/pages/Meet.js (the code Ethan shows on his phone).
 QR_CODES = {
     "/hi": {"source": "QR scan", "label": "Sweatshirt"},
     "/hey": {"source": "QR scan (wife)", "label": "From my wife"},
+    "/meet": {"source": "In person", "label": "In person"},
 }
 
 SCHEMA = """
@@ -362,7 +364,8 @@ def summary(start: date, end: date, recent_limit: int = 50) -> Dict[str, Any]:
         snap["completion_rate"] = _num(100.0 * snap["submits"] / snap["starts"]) if snap["starts"] else None
         out["snapshot"] = snap
 
-        # QR codes: scans land on a QR page (QR_CODES); qr_enter = tapped through to the site.
+        # QR codes: scans land on a QR page (QR_CODES); qr_enter = tapped a way onward
+        # (target '/', 'Workflow Snapshot', or on /meet also 'Contact card' and 'Booking page').
         # qr_codes has one row per code; qr is the total across codes.
         qp = {**p, "qr_paths": list(QR_CODES)}
         views = {r["code"]: r for r in _rows(conn, """
@@ -375,12 +378,14 @@ def summary(start: date, end: date, recent_limit: int = 50) -> Dict[str, Any]:
                    count(DISTINCT pv_id) FILTER (WHERE name = 'qr_play') AS played,
                    count(DISTINCT pv_id) FILTER (WHERE name = 'qr_enter') AS tapped,
                    count(DISTINCT pv_id) FILTER (WHERE name = 'qr_enter' AND target = '/') AS to_home,
-                   count(DISTINCT pv_id) FILTER (WHERE name = 'qr_enter' AND target = 'Workflow Snapshot') AS to_snapshot
+                   count(DISTINCT pv_id) FILTER (WHERE name = 'qr_enter' AND target = 'Workflow Snapshot') AS to_snapshot,
+                   count(DISTINCT pv_id) FILTER (WHERE name = 'qr_enter' AND target = 'Contact card') AS to_card,
+                   count(DISTINCT pv_id) FILTER (WHERE name = 'qr_enter' AND target = 'Booking page') AS to_booking
             FROM traffic_events
             WHERE name IN ('qr_play', 'qr_enter') AND lower(rtrim(path, '/')) = ANY(%(qr_paths)s)
               AND ts >= %(t0)s AND ts < %(t1)s
             GROUP BY 1""", qp)}
-        keys = ("scans", "visitors", "played", "tapped", "to_home", "to_snapshot")
+        keys = ("scans", "visitors", "played", "tapped", "to_home", "to_snapshot", "to_card", "to_booking")
         codes = []
         for path, info in QR_CODES.items():
             row = {"path": path, "label": info["label"], "source": info["source"]}
