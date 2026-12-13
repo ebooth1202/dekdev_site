@@ -30,7 +30,7 @@ export const QR_PAGES = {
     body: `I'm Ethan. ${INTRO}`,
     enter: "Okay, I'm curious",
     ps: "P.S. If I'm still in line, feel free to say hi. I don't bite. I mostly automate.",
-    avatar: true // cartoon Ethan turns, knocks and waves (components/hi/AvatarWave.js)
+    avatar: true // cartoon Ethan turns, knocks and waves (components/hi/AvatarWave.js); /hey too
   },
   '/hey': {
     openers: [
@@ -41,7 +41,8 @@ export const QR_PAGES = {
     ],
     body: `I'm Ethan, her husband. ${INTRO}`,
     enter: 'Okay, she sold me',
-    ps: "P.S. If she's still nearby, tell her I said hi. And that she was right. About whatever it was."
+    ps: "P.S. If she's still nearby, tell her I said hi. And that she was right. About whatever it was.",
+    avatar: true
   }
 };
 

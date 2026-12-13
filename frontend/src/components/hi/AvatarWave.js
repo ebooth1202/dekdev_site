@@ -1,5 +1,5 @@
 // src/components/hi/AvatarWave.js
-// The cartoon Ethan on the sweatshirt QR page (/hi). Once the words have settled, a small
+// The cartoon Ethan on the QR pages (/hi and /hey). Once the words have settled, a small
 // "video call" window slides up in the bottom-right corner: he turns around (the QR is on
 // his back), knocks on the glass and waves. When the clip ends, the same window shrinks
 // into a round bubble of his face (the clip's last frame, so nothing jumps) and stays in
