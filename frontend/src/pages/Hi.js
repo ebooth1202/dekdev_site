@@ -11,6 +11,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import ParticleLogo from '../components/home/ParticleLogo';
+import AvatarWave from '../components/hi/AvatarWave';
 import { SITE } from '../config/site';
 import { trackEvent, trackOnce } from '../analytics';
 import './Hi.css';
@@ -28,7 +29,8 @@ export const QR_PAGES = {
     ],
     body: `I'm Ethan. ${INTRO}`,
     enter: "Okay, I'm curious",
-    ps: "P.S. If I'm still in line, feel free to say hi. I don't bite. I mostly automate."
+    ps: "P.S. If I'm still in line, feel free to say hi. I don't bite. I mostly automate.",
+    avatar: true // cartoon Ethan turns, knocks and waves (components/hi/AvatarWave.js)
   },
   '/hey': {
     openers: [
@@ -95,7 +97,7 @@ const Hi = ({ page = '/hi' }) => {
   };
 
   return (
-    <main id="main" className={`hi-page${leaving ? ' is-leaving' : ''}`}>
+    <main id="main" className={`hi-page${copy.avatar ? ' has-avatar' : ''}${leaving ? ' is-leaving' : ''}`}>
       <div className="hi-inner">
         <div className="hi-dots">
           <ParticleLogo burst={leaving} onPlay={onPlay} />
@@ -124,6 +126,7 @@ const Hi = ({ page = '/hi' }) => {
 
         <p className="hi-ps">{copy.ps}</p>
       </div>
+      {copy.avatar && <AvatarWave />}
     </main>
   );
 };
